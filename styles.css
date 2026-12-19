@@ -118,16 +118,17 @@ body {
     font-size: 1.1rem;
 }
 
-.brand .mark {
-    background: var(--accent);
-    color: var(--accent-dark);
-    padding: 4px 8px;
-    border-radius: 6px;
-    font-weight: 900;
+.logo {
+    display: block;
+    height: 40px;
+    width: auto;
+    color: #101114;
+    --logo-accent: #2f7d12;
 }
 
-.brand-tail {
-    color: var(--accent);
+[data-theme="dark"] .logo {
+    color: #f4f5f2;
+    --logo-accent: #a7f36b;
 }
 
 .menu {

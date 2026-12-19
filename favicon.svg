@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="NEXTECH">
+  <rect width="64" height="64" rx="14" fill="#a7f36b"/>
+  <g transform="translate(32 32) scale(0.80) translate(-32 -32)">
+    <polygon points="32,4 56.25,18 32,32 7.75,18" fill="#111315"/>
+    <g fill="none" stroke="#111315" stroke-width="5.5" stroke-linejoin="round" stroke-linecap="round">
+      <polygon points="32,4 56.25,18 56.25,46 32,60 7.75,46 7.75,18"/>
+      <polyline points="7.75,18 32,32 56.25,18"/>
+      <line x1="32" y1="32" x2="32" y2="60"/>
+    </g>
+  </g>
+</svg>
