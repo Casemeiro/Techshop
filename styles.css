@@ -435,6 +435,7 @@ nav a.menu-cta {
     text-transform: uppercase;
     letter-spacing: 0.15em;
     margin-bottom: 10px;
+    text-wrap: balance;
 }
 
 h1 {
@@ -978,15 +979,22 @@ h1 em {
     border: 1px solid var(--line);
     border-radius: 12px;
     overflow: hidden;
-    transition: transform 0.2s, border-color 0.2s;
+    transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
     cursor: pointer;
     user-select: none;
     -webkit-user-select: none;
     caret-color: transparent;
+    -webkit-tap-highlight-color: transparent;
 }
 
+.product * {
+    -webkit-tap-highlight-color: transparent;
+}
+
+.product:active,
 .product:focus-within {
-    border-color: var(--dim);
+    border-color: var(--accent-border-strong);
+    box-shadow: 0 0 0 3px var(--accent-glow);
     transform: translateY(-2px);
 }
 
@@ -1859,6 +1867,14 @@ table {
     .modal-links a:hover {
         border-color: var(--accent);
         color: var(--accent);
+    }
+}
+
+/* Small phones: keep the eyebrow on a single line at 360px */
+@media (max-width: 479px) {
+    .eyebrow {
+        font-size: 0.8125rem;
+        letter-spacing: 0.06em;
     }
 }
 
