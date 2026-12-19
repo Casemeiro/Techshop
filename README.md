@@ -11,9 +11,16 @@ Project Files
 - `styles.css` controls the page layout, colors, and responsive design.
 - `theme.js` powers the header Light / Dark / System theme selector, saves the choice in `localStorage`, and follows OS theme changes in System mode; a small inline script in `index.html` applies the saved theme before CSS loads.
 - `script.js` provides search and filters, troubleshooting suggestions, device details, and personal saved guides.
+- `icons.js` is the single source of truth for the custom icon set. It defines every `<symbol>` from scratch and mounts the shared hidden sprite (`#nextech-icon-sprite`), so pages reuse icons with `<use href="#icon-name"></use>`.
+- `icons-preview.html` previews every custom icon at 24px and 48px in both light and dark themes.
+- `AGENTS.md` records the project rules, including the Icon rule for adding or changing icons.
 - `firebase.js` initializes Firebase Analytics, Authentication, and Cloud Firestore.
 - `firestore.rules` allows public catalog reads and restricts saved-guide access to each signed-in user.
 - `bubble-app/` is a separate Vite + React + TypeScript app that renders the Bubble UI soap-film components.
+
+Icon System
+-----------
+All UI icons are unique custom SVGs drawn on a 24x24 viewBox with 1.75px round strokes in `currentColor` and one small `var(--logo-accent, #2f7d12)` accent detail. They live in `icons.js`; see `AGENTS.md` for the full Icon rule. Preview the full set at `https://casemeiro.github.io/Techshop/icons-preview.html` (or open `icons-preview.html` locally). The NEXTECH logos and the `device-svg` teardown illustrations are custom artwork and stay outside the icon sprite.
 
 Bubble UI Page
 --------------

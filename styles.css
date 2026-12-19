@@ -14,6 +14,8 @@
     --accent-fill-hover: #b8f582;
     --accent-dark: #14200e;
     --accent-soft: #f1f9ec;
+    /* Brand accent used by the logo and the small detail in every custom icon */
+    --logo-accent: #2f7d12;
     --accent-border: rgba(47, 125, 18, 0.35);
     --accent-border-soft: rgba(47, 125, 18, 0.25);
     --accent-border-strong: rgba(47, 125, 18, 0.65);
@@ -67,6 +69,7 @@
     --accent-fill-hover: #b8f582;
     --accent-dark: #14200e;
     --accent-soft: rgba(167, 243, 107, 0.08);
+    --logo-accent: #a7f36b;
     --accent-border: rgba(167, 243, 107, 0.35);
     --accent-border-soft: rgba(167, 243, 107, 0.25);
     --accent-border-strong: rgba(167, 243, 107, 0.65);
@@ -131,7 +134,7 @@ body {
     height: 20px;
     stroke: currentColor;
     fill: none;
-    stroke-width: 1.8;
+    stroke-width: 1.75;
     stroke-linecap: round;
     stroke-linejoin: round;
     flex-shrink: 0;
@@ -362,6 +365,8 @@ h1 em {
 .btn.primary {
     background: var(--accent-fill);
     color: var(--accent-dark);
+    /* The primary fill is bright in both themes, so keep the icon accent dark. */
+    --logo-accent: #2f7d12;
 }
 .btn.primary:hover {
     background: var(--accent-fill-hover);

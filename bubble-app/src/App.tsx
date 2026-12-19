@@ -1,4 +1,5 @@
 import { useRef, useState } from 'react';
+import { Icon } from './icons';
 import {
   SoapBubbleButton,
   SoapBubbleIconButton,
@@ -114,15 +115,15 @@ export function App() {
             <header style={{ display: 'flex', gap: '0.55em' }}>
               <SoapBubbleMenu
                 round
-                label="•••"
+                label={<Icon name="more" />}
                 triggerLabel="More"
                 items={[{ label: 'Select chats' }, { label: 'Read all' }]}
               />
               <SoapBubbleIconButton aria-label="Camera" style={{ marginLeft: 'auto' }}>
-                📷
+                <Icon name="camera" />
               </SoapBubbleIconButton>
               <SoapBubbleIconButton aria-label="New" tint="rgb(52 199 89)" opacity={0.92}>
-                +
+                <Icon name="plus" />
               </SoapBubbleIconButton>
             </header>
             <SoapBubbleSearch placeholder="Search" />

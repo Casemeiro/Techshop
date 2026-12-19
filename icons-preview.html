@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#0b0d0f">
+    <title>NEXTECH custom icons — preview</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <style>
+        :root {
+            color-scheme: light dark;
+            font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+            --page-bg: #0b0d0f;
+            --page-text: #f4f5f2;
+            --page-muted: #a8b2aa;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background: var(--page-bg);
+            color: var(--page-text);
+            line-height: 1.5;
+        }
+
+        .wrap {
+            max-width: 1480px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        .preview-head {
+            padding: 40px 0 24px;
+        }
+
+        .eyebrow {
+            margin: 0 0 8px;
+            color: #a7f36b;
+            font-size: 0.78rem;
+            font-weight: 700;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+        }
+
+        h1 {
+            margin: 0 0 10px;
+            font-size: clamp(1.8rem, 4vw, 2.6rem);
+            line-height: 1.1;
+            letter-spacing: -0.03em;
+        }
+
+        .preview-head p {
+            max-width: 760px;
+            margin: 0;
+            color: var(--page-muted);
+        }
+
+        .specimen-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 20px;
+            padding-bottom: 48px;
+        }
+
+        .theme-panel {
+            --logo-accent: #2f7d12;
+            --panel-bg: #edfae6;
+            --panel-surface: #ffffff;
+            --panel-line: #bfd8b2;
+            --panel-text: #101114;
+            --panel-muted: #3f4c3f;
+            --panel-code: #566356;
+            background: var(--panel-bg);
+            color: var(--panel-text);
+            border: 1px solid var(--panel-line);
+            border-radius: 18px;
+            padding: 20px;
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+        }
+
+        .theme-panel[data-theme="dark"] {
+            --logo-accent: #a7f36b;
+            --panel-bg: #111315;
+            --panel-surface: #191c1f;
+            --panel-line: #3a4147;
+            --panel-text: #f4f5f2;
+            --panel-muted: #b5bdc3;
+            --panel-code: #8d969e;
+        }
+
+        .panel-head {
+            display: flex;
+            align-items: baseline;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 6px 16px;
+            margin-bottom: 16px;
+        }
+
+        .panel-head h2 {
+            margin: 0;
+            font-size: 1.15rem;
+        }
+
+        .panel-note {
+            margin: 0;
+            color: var(--panel-muted);
+            font-size: 0.78rem;
+        }
+
+        .panel-note code {
+            color: var(--panel-text);
+        }
+
+        .icon-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(132px, 1fr));
+            gap: 10px;
+        }
+
+        .icon-card {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            min-width: 0;
+            padding: 12px 8px 10px;
+            background: var(--panel-surface);
+            border: 1px solid var(--panel-line);
+            border-radius: 12px;
+            text-align: center;
+        }
+
+        .sizes {
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+            gap: 14px;
+            min-height: 64px;
+        }
+
+        .size {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .size span {
+            color: var(--panel-code);
+            font-size: 0.62rem;
+            line-height: 1;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .icon {
+            display: block;
+            flex: none;
+            fill: none;
+            stroke: currentColor;
+            stroke-width: 1.75;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        .size-24 {
+            width: 24px;
+            height: 24px;
+        }
+
+        .size-48 {
+            width: 48px;
+            height: 48px;
+        }
+
+        .icon-name {
+            font-size: 0.82rem;
+            font-weight: 600;
+            line-height: 1.25;
+        }
+
+        .icon-card code {
+            color: var(--panel-code);
+            font-size: 0.66rem;
+            line-height: 1.2;
+            word-break: break-all;
+        }
+
+        .preview-foot {
+            padding: 0 0 40px;
+            color: var(--page-muted);
+            font-size: 0.82rem;
+        }
+
+        .preview-foot a {
+            color: #a7f36b;
+        }
+
+        @media (max-width: 980px) {
+            .specimen-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 560px) {
+            .wrap {
+                padding: 0 14px;
+            }
+
+            .theme-panel {
+                padding: 14px;
+            }
+
+            .icon-grid {
+                grid-template-columns: repeat(auto-fill, minmax(112px, 1fr));
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="preview-head wrap">
+        <p class="eyebrow">NEXTECH icon system</p>
+        <h1>Custom icon preview</h1>
+        <p>Every icon below is drawn from scratch on a 24&times;24 grid with a 1.75px stroke, round caps and joins, <code>currentColor</code> strokes, and one small accent detail in <code>var(--logo-accent, #2f7d12)</code>. Each theme shows all icons at 24px and 48px.</p>
+    </header>
+
+    <main class="wrap specimen-grid">
+        <section class="theme-panel" data-theme="light" aria-labelledby="light-theme-heading">
+            <div class="panel-head">
+                <h2 id="light-theme-heading">Light theme</h2>
+                <p class="panel-note">24px &amp; 48px · <code>--logo-accent: #2f7d12</code></p>
+            </div>
+            <div class="icon-grid" data-icon-grid></div>
+        </section>
+
+        <section class="theme-panel" data-theme="dark" aria-labelledby="dark-theme-heading">
+            <div class="panel-head">
+                <h2 id="dark-theme-heading">Dark theme</h2>
+                <p class="panel-note">24px &amp; 48px · <code>--logo-accent: #a7f36b</code></p>
+            </div>
+            <div class="icon-grid" data-icon-grid></div>
+        </section>
+    </main>
+
+    <footer class="preview-foot wrap">
+        <p>All symbols come from the shared <code>icons.js</code> sprite (<code>#nextech-icon-sprite</code>) and are reused with <code>&lt;use&gt;</code>. <a href="./">Back to the repair guide</a></p>
+    </footer>
+
+    <script src="icons.js"></script>
+    <script>
+        (function () {
+            var api = window.NEXTECH_ICONS;
+            if (!api) return;
+            api.mountIconSprite(document);
+            var cards = api.NAMES.map(function (name) {
+                var icon = api.ICONS[name];
+                return '<article class="icon-card">' +
+                    '<div class="sizes" aria-hidden="true">' +
+                        '<span class="size"><svg class="icon size-24" viewBox="0 0 24 24"><use href="#icon-' + name + '"></use></svg><span>24</span></span>' +
+                        '<span class="size"><svg class="icon size-48" viewBox="0 0 24 24"><use href="#icon-' + name + '"></use></svg><span>48</span></span>' +
+                    '</div>' +
+                    '<div class="icon-name">' + icon.label + '</div>' +
+                    '<code>#icon-' + name + '</code>' +
+                '</article>';
+            }).join('');
+            var grids = document.querySelectorAll('[data-icon-grid]');
+            for (var i = 0; i < grids.length; i++) grids[i].innerHTML = cards;
+        })();
+    </script>
+</body>
+</html>

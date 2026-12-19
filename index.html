@@ -45,7 +45,7 @@
                 </svg>
             </a>
             <button class="menu" id="menuToggle" type="button" aria-expanded="false" aria-controls="nav">
-                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-menu"></use></svg>
                 Menu
             </button>
             <nav id="nav" aria-label="Main navigation">
@@ -54,24 +54,16 @@
                 <a href="#accountSection" data-open-account>Saved guides</a>
                 <a href="bubble/">Interface lab</a>
                 <button class="theme-toggle" id="themeToggle" type="button" aria-label="Theme: System. Switch to Light" title="Theme: System. Switch to Light">
-                    <svg class="icon theme-icon theme-icon-light" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-                        <circle cx="12" cy="12" r="4"/>
-                        <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
-                    </svg>
-                    <svg class="icon theme-icon theme-icon-dark" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
-                    </svg>
-                    <svg class="icon theme-icon theme-icon-system" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-                        <rect x="2" y="3" width="20" height="14" rx="2"/>
-                        <path d="M8 21h8M12 17v4"/>
-                    </svg>
+                    <svg class="icon theme-icon theme-icon-light" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#icon-sun"></use></svg>
+                    <svg class="icon theme-icon theme-icon-dark" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#icon-moon"></use></svg>
+                    <svg class="icon theme-icon theme-icon-system" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#icon-monitor"></use></svg>
                     <span class="theme-label theme-label-light">Light</span>
                     <span class="theme-label theme-label-dark">Dark</span>
                     <span class="theme-label theme-label-system">System</span>
                 </button>
                 <a class="navcta" href="#products">
                     Find a repair guide
-                    <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                    <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-arrow-right"></use></svg>
                 </a>
             </nav>
         </div>
@@ -87,10 +79,10 @@
                     <div class="actions">
                         <a class="btn primary" href="#products">
                             Explore device guides
-                            <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                            <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-arrow-right"></use></svg>
                         </a>
                         <a class="btn secondary" href="#accountSection" data-open-account>
-                            <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+                            <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-bookmark"></use></svg>
                             Sign in to save guides
                         </a>
                     </div>
@@ -116,19 +108,19 @@
             <div class="wrap trust-grid">
                 <div class="trust-item">
                     <span class="trust-icon" aria-hidden="true">
-                        <svg class="icon" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+                        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-search"></use></svg>
                     </span>
                     <span>Find guides by device name or category</span>
                 </div>
                 <div class="trust-item">
                     <span class="trust-icon" aria-hidden="true">
-                        <svg class="icon" viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L4 17l3 3 5.3-5.3a4 4 0 0 0 5.4-5.4l-2.3 2.3-2-2z"/></svg>
+                        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-wrench"></use></svg>
                     </span>
                     <span>Review difficulty, checklists &amp; parts stores</span>
                 </div>
                 <div class="trust-item">
                     <span class="trust-icon" aria-hidden="true">
-                        <svg class="icon" viewBox="0 0 24 24"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+                        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-bookmark"></use></svg>
                     </span>
                     <span>Save repair guides to your personal account</span>
                 </div>
@@ -146,7 +138,7 @@
                 </div>
                 <form class="searchbox" id="searchForm" role="search">
                     <div class="searchfield">
-                        <svg class="icon search-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+                        <svg class="icon search-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-search"></use></svg>
                         <input id="searchInput" type="search" placeholder="Search devices e.g. PlayStation, Switch, iPhone, Earbuds" aria-label="Search repair guides">
                     </div>
                     <button class="btn primary" type="submit">Search catalog</button>
@@ -157,32 +149,32 @@
                         <h3>Device Categories</h3>
                         <div class="filters" role="group" aria-label="Filter repair guides">
                             <button class="chip" data-filter="all" aria-pressed="true" type="button">
-                                <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+                                <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-all-devices"></use></svg>
                                 <span>All Devices</span>
                                 <span class="chip-count" data-count-for="all">12</span>
                             </button>
                             <button class="chip" data-filter="gaming" aria-pressed="false" type="button">
-                                <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="4"/><path d="M6 12h4M8 10v4M15.5 11h.01M17.5 13h.01"/></svg>
+                                <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-gamepad"></use></svg>
                                 <span>Gaming Consoles</span>
                                 <span class="chip-count" data-count-for="gaming">3</span>
                             </button>
                             <button class="chip" data-filter="mobile" aria-pressed="false" type="button">
-                                <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/></svg>
+                                <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-mobile"></use></svg>
                                 <span>Phones &amp; Tablets</span>
                                 <span class="chip-count" data-count-for="mobile">3</span>
                             </button>
                             <button class="chip" data-filter="pc" aria-pressed="false" type="button">
-                                <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M2 20h20"/></svg>
+                                <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-laptop"></use></svg>
                                 <span>Laptops &amp; PC Parts</span>
                                 <span class="chip-count" data-count-for="pc">2</span>
                             </button>
                             <button class="chip" data-filter="audio" aria-pressed="false" type="button">
-                                <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13a8 8 0 0 1 16 0"/><rect x="3" y="13" width="4" height="7" rx="1.5"/><rect x="17" y="13" width="4" height="7" rx="1.5"/></svg>
+                                <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-headphones"></use></svg>
                                 <span>Audio &amp; Earbuds</span>
                                 <span class="chip-count" data-count-for="audio">2</span>
                             </button>
                             <button class="chip" data-filter="accessories" aria-pressed="false" type="button">
-                                <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M7 14h10"/></svg>
+                                <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-keyboard"></use></svg>
                                 <span>Peripherals</span>
                                 <span class="chip-count" data-count-for="accessories">2</span>
                             </button>
@@ -194,7 +186,7 @@
                             <div class="account-bar">
                                 <div class="account-summary">
                                     <span class="account-badge" aria-hidden="true">
-                                        <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                                        <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-user"></use></svg>
                                     </span>
                                     <div>
                                         <h3>Your saved guides</h3>
@@ -245,11 +237,11 @@
                                     <div class="art-meta">
                                         <span class="repair-badge badge-moderate">Moderate</span>
                                         <span class="meta-tag">
-                                            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+                                            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-clock"></use></svg>
                                             ~45 min
                                         </span>
                                         <span class="meta-tag">
-                                            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 0-2 2z"/><path d="M8 7h6"/></svg>
+                                            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-guide"></use></svg>
                                             4 guides
                                         </span>
                                     </div>
@@ -272,7 +264,7 @@
                                     <div class="card-bottom">
                                         <button class="btn primary view-btn detail" data-product="ps5" type="button">
                                             View guide
-                                            <svg class="icon icon-xs" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                                            <svg class="icon icon-xs" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-arrow-right"></use></svg>
                                         </button>
                                     </div>
                                 </div>
@@ -284,11 +276,11 @@
                                     <div class="art-meta">
                                         <span class="repair-badge badge-moderate">Moderate</span>
                                         <span class="meta-tag">
-                                            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+                                            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-clock"></use></svg>
                                             ~40 min
                                         </span>
                                         <span class="meta-tag">
-                                            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 0-2 2z"/><path d="M8 7h6"/></svg>
+                                            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-guide"></use></svg>
                                             3 guides
                                         </span>
                                     </div>
@@ -310,7 +302,7 @@
                                     <div class="card-bottom">
                                         <button class="btn primary view-btn detail" data-product="xbox" type="button">
                                             View guide
-                                            <svg class="icon icon-xs" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                                            <svg class="icon icon-xs" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-arrow-right"></use></svg>
                                         </button>
                                     </div>
                                 </div>
@@ -322,11 +314,11 @@
                                     <div class="art-meta">
                                         <span class="repair-badge badge-moderate">Moderate</span>
                                         <span class="meta-tag">
-                                            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+                                            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-clock"></use></svg>
                                             ~30 min
                                         </span>
                                         <span class="meta-tag">
-                                            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 0-2 2z"/><path d="M8 7h6"/></svg>
+                                            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-guide"></use></svg>
                                             5 guides
                                         </span>
                                     </div>
@@ -352,7 +344,7 @@
                                     <div class="card-bottom">
                                         <button class="btn primary view-btn detail" data-product="switch" type="button">
                                             View guide
-                                            <svg class="icon icon-xs" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                                            <svg class="icon icon-xs" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-arrow-right"></use></svg>
                                         </button>
                                     </div>
                                 </div>
@@ -364,11 +356,11 @@
                                     <div class="art-meta">
                                         <span class="repair-badge badge-variable">Variable</span>
                                         <span class="meta-tag">
-                                            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+                                            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-clock"></use></svg>
                                             ~35 min
                                         </span>
                                         <span class="meta-tag">
-                                            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 0-2 2z"/><path d="M8 7h6"/></svg>
+                                            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-guide"></use></svg>
                                             4 guides
                                         </span>
                                     </div>
@@ -394,7 +386,7 @@
                                     <div class="card-bottom">
                                         <button class="btn primary view-btn detail" data-product="iphone" type="button">
                                             View guide
-                                            <svg class="icon icon-xs" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                                            <svg class="icon icon-xs" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-arrow-right"></use></svg>
                                         </button>
                                     </div>
                                 </div>
@@ -406,11 +398,11 @@
                                     <div class="art-meta">
                                         <span class="repair-badge badge-variable">Model-specific</span>
                                         <span class="meta-tag">
-                                            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+                                            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-clock"></use></svg>
                                             ~40 min
                                         </span>
                                         <span class="meta-tag">
-                                            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 0-2 2z"/><path d="M8 7h6"/></svg>
+                                            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-guide"></use></svg>
                                             5 guides
                                         </span>
                                     </div>
@@ -436,7 +428,7 @@
                                     <div class="card-bottom">
                                         <button class="btn primary view-btn detail" data-product="android" type="button">
                                             View guide
-                                            <svg class="icon icon-xs" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                                            <svg class="icon icon-xs" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-arrow-right"></use></svg>
                                         </button>
                                     </div>
                                 </div>
@@ -448,11 +440,11 @@
                                     <div class="art-meta">
                                         <span class="repair-badge badge-difficult">Difficult</span>
                                         <span class="meta-tag">
-                                            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+                                            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-clock"></use></svg>
                                             ~60 min
                                         </span>
                                         <span class="meta-tag">
-                                            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 0-2 2z"/><path d="M8 7h6"/></svg>
+                                            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-guide"></use></svg>
                                             3 guides
                                         </span>
                                     </div>
@@ -475,7 +467,7 @@
                                     <div class="card-bottom">
                                         <button class="btn primary view-btn detail" data-product="tablet" type="button">
                                             View guide
-                                            <svg class="icon icon-xs" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                                            <svg class="icon icon-xs" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-arrow-right"></use></svg>
                                         </button>
                                     </div>
                                 </div>
@@ -487,11 +479,11 @@
                                     <div class="art-meta">
                                         <span class="repair-badge badge-moderate">Moderate</span>
                                         <span class="meta-tag">
-                                            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+                                            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-clock"></use></svg>
                                             ~50 min
                                         </span>
                                         <span class="meta-tag">
-                                            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 0-2 2z"/><path d="M8 7h6"/></svg>
+                                            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-guide"></use></svg>
                                             3 guides
                                         </span>
                                     </div>
@@ -513,7 +505,7 @@
                                     <div class="card-bottom">
                                         <button class="btn primary view-btn detail" data-product="laptop" type="button">
                                             View guide
-                                            <svg class="icon icon-xs" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                                            <svg class="icon icon-xs" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-arrow-right"></use></svg>
                                         </button>
                                     </div>
                                 </div>
@@ -525,11 +517,11 @@
                                     <div class="art-meta">
                                         <span class="repair-badge badge-advanced">Advanced</span>
                                         <span class="meta-tag">
-                                            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+                                            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-clock"></use></svg>
                                             ~55 min
                                         </span>
                                         <span class="meta-tag">
-                                            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 0-2 2z"/><path d="M8 7h6"/></svg>
+                                            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-guide"></use></svg>
                                             2 guides
                                         </span>
                                     </div>
@@ -563,7 +555,7 @@
                                     <div class="card-bottom">
                                         <button class="btn primary view-btn detail" data-product="gpu" type="button">
                                             View guide
-                                            <svg class="icon icon-xs" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                                            <svg class="icon icon-xs" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-arrow-right"></use></svg>
                                         </button>
                                     </div>
                                 </div>
@@ -575,11 +567,11 @@
                                     <div class="art-meta">
                                         <span class="repair-badge badge-difficult">Difficult</span>
                                         <span class="meta-tag">
-                                            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+                                            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-clock"></use></svg>
                                             ~45 min
                                         </span>
                                         <span class="meta-tag">
-                                            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 0-2 2z"/><path d="M8 7h6"/></svg>
+                                            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-guide"></use></svg>
                                             2 guides
                                         </span>
                                     </div>
@@ -600,7 +592,7 @@
                                     <div class="card-bottom">
                                         <button class="btn primary view-btn detail" data-product="headphones" type="button">
                                             View guide
-                                            <svg class="icon icon-xs" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                                            <svg class="icon icon-xs" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-arrow-right"></use></svg>
                                         </button>
                                     </div>
                                 </div>
@@ -612,11 +604,11 @@
                                     <div class="art-meta">
                                         <span class="repair-badge badge-difficult">Difficult</span>
                                         <span class="meta-tag">
-                                            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+                                            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-clock"></use></svg>
                                             ~25 min
                                         </span>
                                         <span class="meta-tag">
-                                            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 0-2 2z"/><path d="M8 7h6"/></svg>
+                                            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-guide"></use></svg>
                                             2 guides
                                         </span>
                                     </div>
@@ -643,7 +635,7 @@
                                     <div class="card-bottom">
                                         <button class="btn primary view-btn detail" data-product="earbuds" type="button">
                                             View guide
-                                            <svg class="icon icon-xs" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                                            <svg class="icon icon-xs" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-arrow-right"></use></svg>
                                         </button>
                                     </div>
                                 </div>
@@ -655,11 +647,11 @@
                                     <div class="art-meta">
                                         <span class="repair-badge badge-easy">Easy</span>
                                         <span class="meta-tag">
-                                            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+                                            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-clock"></use></svg>
                                             ~20 min
                                         </span>
                                         <span class="meta-tag">
-                                            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 0-2 2z"/><path d="M8 7h6"/></svg>
+                                            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-guide"></use></svg>
                                             2 guides
                                         </span>
                                     </div>
@@ -685,7 +677,7 @@
                                     <div class="card-bottom">
                                         <button class="btn primary view-btn detail" data-product="controller" type="button">
                                             View guide
-                                            <svg class="icon icon-xs" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                                            <svg class="icon icon-xs" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-arrow-right"></use></svg>
                                         </button>
                                     </div>
                                 </div>
@@ -697,11 +689,11 @@
                                     <div class="art-meta">
                                         <span class="repair-badge badge-easy">Easy</span>
                                         <span class="meta-tag">
-                                            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+                                            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-clock"></use></svg>
                                             ~30 min
                                         </span>
                                         <span class="meta-tag">
-                                            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 0-2 2z"/><path d="M8 7h6"/></svg>
+                                            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-guide"></use></svg>
                                             2 guides
                                         </span>
                                     </div>
@@ -737,7 +729,7 @@
                                     <div class="card-bottom">
                                         <button class="btn primary view-btn detail" data-product="keyboard" type="button">
                                             View guide
-                                            <svg class="icon icon-xs" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                                            <svg class="icon icon-xs" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-arrow-right"></use></svg>
                                         </button>
                                     </div>
                                 </div>
@@ -758,7 +750,7 @@
                     <p>Choose the device and symptom for a practical first-pass checklist modeled after open support wikis. These guides cover common issues.</p>
                     <div class="warning">
                         <span class="warning-icon" aria-hidden="true">
-                            <svg class="icon" viewBox="0 0 24 24"><path d="M12 3L2 20h20L12 3z"/><path d="M12 9v5M12 17h.01"/></svg>
+                            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-warning"></use></svg>
                         </span>
                         <div><strong>Safety first</strong>Unplug equipment before checking external cables. Never open a power supply or swollen battery. If you smell burning or see liquid damage, stop using the device.</div>
                     </div>
@@ -798,7 +790,7 @@
                         <div class="field"><label for="notes">Extra details (optional)</label><textarea id="notes" placeholder="What have you tried? Any error message?"></textarea></div>
                         <button class="btn primary" type="submit">
                             Show suggested checks
-                            <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                            <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-arrow-right"></use></svg>
                         </button>
                     </form>
                     <div class="solution" id="solution" role="status" aria-live="polite"></div>
@@ -840,7 +832,7 @@
                 </div>
                 <a class="btn primary" href="#products">
                     Browse repair guides
-                    <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                    <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-arrow-right"></use></svg>
                 </a>
             </div>
         </section>
@@ -869,7 +861,7 @@
                 <a href="bubble/">Interface lab</a>
                 <a href="#home">
                     Back to top
-                    <svg class="icon icon-xs" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
+                    <svg class="icon icon-xs" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-arrow-up"></use></svg>
                 </a>
             </div>
         </div>
@@ -885,7 +877,7 @@
                 <div class="modal-header-actions">
                     <span class="repair-badge" id="modalDifficulty">Moderate</span>
                     <button class="modal-close" id="modalClose" type="button" aria-label="Close guide">
-                        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg>
+                        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-close"></use></svg>
                     </button>
                 </div>
             </div>
@@ -902,6 +894,8 @@
 
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+    <!-- Shared icon sprite: every icon is defined in icons.js. -->
+    <script src="icons.js"></script>
     <!-- External Configuration (Loaded first) -->
     <script src="config.js"></script>
     <!-- Firebase and application code use browser ES modules. -->

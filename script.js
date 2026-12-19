@@ -750,7 +750,7 @@ cards.forEach(card => {
     saveButton.setAttribute('aria-pressed', 'false');
     saveButton.setAttribute('aria-label', 'Save guide');
     saveButton.innerHTML = `
-        <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+        <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-bookmark"></use></svg>
         <span class="save-label">Save</span>
     `;
     cardBottom.append(saveButton);
@@ -799,7 +799,7 @@ function renderYouTubeSection(device) {
     }
     return `<div class="modal-links">${device.youtubeLinks.map(([title, rawUrl]) => {
         const safeUrl = getYouTubeUrl(rawUrl) || '#';
-        return `<a href="${esc(safeUrl)}" target="_blank" rel="noopener noreferrer">${esc(title)} <span aria-hidden="true">▶</span></a>`;
+        return `<a href="${esc(safeUrl)}" target="_blank" rel="noopener noreferrer">${esc(title)} <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-play"></use></svg></a>`;
     }).join('')}</div>`;
 }
 
@@ -811,18 +811,18 @@ function renderGuideModalContent(device) {
 
     const shopsHtml = device.shops.map(([name, rawUrl]) => {
         const safeUrl = getSafeUrl(rawUrl) || '#';
-        return `<a href="${esc(safeUrl)}" target="_blank" rel="noopener noreferrer">${esc(name)} <span aria-hidden="true">↗</span></a>`;
+        return `<a href="${esc(safeUrl)}" target="_blank" rel="noopener noreferrer">${esc(name)} <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-external"></use></svg></a>`;
     }).join('');
 
     modalBody.innerHTML = `
         <p class="modal-lead">${esc(device.description)}</p>
         <div class="modal-meta">
             <span class="meta-tag">
-                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-clock"></use></svg>
                 ${esc(device.estimatedTime || 'Varies')}
             </span>
             <span class="meta-tag">
-                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 0-2 2z"/><path d="M8 7h6"/></svg>
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-guide"></use></svg>
                 ${esc(String(device.guideCount || 1))} guide${device.guideCount === 1 ? '' : 's'}
             </span>
         </div>

@@ -118,6 +118,7 @@ import type { SoapBubbleRenderer, SoapBubbleSettings } from './soap-bubble-rende
 import { splitMaterial, useSoapBubble, type SoapBubbleMaterialProps } from './use-soap-bubble';
 import './soap-bubble.css';
 import { soapBubbleMenuFrame } from './soap-bubble-motion';
+import { Icon } from '../../icons';
 
 /**
  * Material the interface components start from: rainbow glass, with broad
@@ -651,10 +652,7 @@ export const SoapBubbleSearch = forwardRef<HTMLInputElement, SoapBubbleSearchPro
         className={`soap-bubble-search ${className}`.trim()}
         style={style}
       >
-        <svg className="soap-bubble-search-icon" viewBox="0 0 24 24" aria-hidden="true">
-          <circle cx="10.5" cy="10.5" r="6.5" />
-          <path d="m15.5 15.5 5 5" />
-        </svg>
+        <Icon name="search" className="soap-bubble-search-icon" />
         <input
           {...(rest as InputHTMLAttributes<HTMLInputElement>)}
           ref={ref}
