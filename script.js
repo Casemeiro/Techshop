@@ -926,12 +926,49 @@ document.getElementById('troubleForm').addEventListener('submit', e => {
 const menu = document.getElementById('menuToggle');
 const nav = document.getElementById('nav');
 
-menu.addEventListener('click', () => {
-    const open = nav.classList.toggle('open');
-    menu.setAttribute('aria-expanded', String(open));
-});
+if (menu && nav) {
+    const menuLabel = menu.querySelector('.menu-label');
+    const isMenuOpen = () => nav.classList.contains('open');
 
-nav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
-    nav.classList.remove('open');
-    menu.setAttribute('aria-expanded', 'false');
-}));
+    function setMenuOpen(open, focusMenu = false) {
+        nav.classList.toggle('open', open);
+        menu.setAttribute('aria-expanded', String(open));
+        menu.setAttribute('aria-label', open ? 'Close navigation menu' : 'Open navigation menu');
+        if (menuLabel) menuLabel.textContent = open ? 'Close' : 'Menu';
+        if (!open && focusMenu) menu.focus({ preventScroll: true });
+    }
+
+    menu.addEventListener('click', () => {
+        setMenuOpen(!isMenuOpen());
+    });
+
+    nav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+        setMenuOpen(false, true);
+    }));
+
+    document.addEventListener('keydown', event => {
+        if (event.key === 'Escape' && isMenuOpen()) {
+            setMenuOpen(false, true);
+        }
+    });
+
+    document.addEventListener('click', event => {
+        if (!isMenuOpen()) return;
+        const target = event.target;
+        if (nav.contains(target) || menu.contains(target)) return;
+        const interactive = target.closest && target.closest('a, button, input, select, textarea, [tabindex]');
+        if (interactive && !interactive.closest('.theme-toggle')) {
+            setMenuOpen(false);
+            return;
+        }
+        if (target.closest && target.closest('.theme-toggle')) return;
+        setMenuOpen(false, true);
+    });
+
+    const desktopNav = window.matchMedia('(min-width: 1000px)');
+    const closeOnDesktop = event => {
+        if (event.matches) setMenuOpen(false);
+    };
+    if (desktopNav.addEventListener) desktopNav.addEventListener('change', closeOnDesktop);
+    else if (desktopNav.addListener) desktopNav.addListener(closeOnDesktop);
+}
