@@ -9,6 +9,7 @@ Project Files
 -------------
 - `index.html` contains the page structure, catalog, forms, and navigation.
 - `styles.css` controls the page layout, colors, and responsive design.
+- `theme.js` powers the header Light / Dark / System theme selector, saves the choice in `localStorage`, and follows OS theme changes in System mode; a small inline script in `index.html` applies the saved theme before CSS loads.
 - `script.js` provides search and filters, troubleshooting suggestions, device details, and personal saved guides.
 - `firebase.js` initializes Firebase Analytics, Authentication, and Cloud Firestore.
 - `firestore.rules` allows public catalog reads and restricts saved-guide access to each signed-in user.

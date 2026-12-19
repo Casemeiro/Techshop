@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="dark" data-theme-mode="system">
 
 <head>
     <meta charset="utf-8">
@@ -8,7 +8,24 @@
     <meta name="description" content="Find repair guides, explore device teardowns, and troubleshoot your tech with confidence.">
     <title>NEXTECH — Your tech, understood.</title>
     <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <script>
+        (function () {
+            var mode = 'system';
+            try {
+                var saved = localStorage.getItem('nextech-theme');
+                if (saved === 'light' || saved === 'dark' || saved === 'system') mode = saved;
+            } catch (e) {}
+            var dark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+            var theme = mode === 'system' ? (dark ? 'dark' : 'light') : mode;
+            var root = document.documentElement;
+            root.setAttribute('data-theme', theme);
+            root.setAttribute('data-theme-mode', mode);
+            var meta = document.querySelector('meta[name="theme-color"]');
+            if (meta) meta.setAttribute('content', theme === 'dark' ? '#111315' : '#edfae6');
+        })();
+    </script>
     <link rel="stylesheet" href="styles.css">
+    <script src="theme.js" defer></script>
 </head>
 
 <body>
@@ -36,6 +53,22 @@
                 <a href="#troubleshoot">Troubleshoot</a>
                 <a href="#accountSection" data-open-account>Saved guides</a>
                 <a href="bubble/">Interface lab</a>
+                <button class="theme-toggle" id="themeToggle" type="button" aria-label="Theme: System. Switch to Light" title="Theme: System. Switch to Light">
+                    <svg class="icon theme-icon theme-icon-light" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                        <circle cx="12" cy="12" r="4"/>
+                        <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+                    </svg>
+                    <svg class="icon theme-icon theme-icon-dark" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+                    </svg>
+                    <svg class="icon theme-icon theme-icon-system" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                        <rect x="2" y="3" width="20" height="14" rx="2"/>
+                        <path d="M8 21h8M12 17v4"/>
+                    </svg>
+                    <span class="theme-label theme-label-light">Light</span>
+                    <span class="theme-label theme-label-dark">Dark</span>
+                    <span class="theme-label theme-label-system">System</span>
+                </button>
                 <a class="navcta" href="#products">
                     Find a repair guide
                     <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
