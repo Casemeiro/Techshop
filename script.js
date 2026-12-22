@@ -1,18 +1,6 @@
-import {
-    auth,
-    collection,
-    createUserWithEmailAndPassword,
-    db,
-    deleteDoc,
-    doc,
-    getDocs,
-    onAuthStateChanged,
-    setDoc,
-    signInWithEmailAndPassword,
-    signOut
-} from './firebase.js';
-
-const getApiKey = () => (typeof CONFIG !== 'undefined' && CONFIG.YOUTUBE_API_KEY) ? CONFIG.YOUTUBE_API_KEY : '';
+// Core UI is import-free so menus, search, modals, and troubleshooting work
+// even if the optional Firebase account module cannot load.
+const getApiKey = () => (window.CONFIG && window.CONFIG.YOUTUBE_API_KEY) ? window.CONFIG.YOUTUBE_API_KEY : '';
 
 function esc(value) {
     return String(value).replace(/[&<>"']/g, ch => ({
@@ -152,9 +140,9 @@ const defaultDetails = {
     iphone: {
         name: "iPhone",
         category: "Smartphone — Screen & Battery Manual",
-        difficulty: "Variable",
-        badgeClass: "badge-variable",
-        description: "Screen assembly, battery pull-tab, and charging port maintenance tutorials for iPhone models.",
+        difficulty: "Moderate",
+        badgeClass: "badge-moderate",
+        description: "Difficulty varies by model. Screen assembly, battery pull-tab, and charging port maintenance tutorials for iPhone models.",
         checks: [
             "Verify the exact iPhone model identifier and screen flex layout before ordering replacement parts.",
             "Back up important data and keep track of screw lengths with a magnetic mat to prevent board damage.",
@@ -175,9 +163,9 @@ const defaultDetails = {
     android: {
         name: "Android phone",
         category: "Smartphone — Screen Repair Manual",
-        difficulty: "Model-specific",
-        badgeClass: "badge-variable",
-        description: "Screen and back-glass repair tutorials for Android devices from Samsung, Google Pixel, Xiaomi, Oppo, and Vivo.",
+        difficulty: "Moderate",
+        badgeClass: "badge-moderate",
+        description: "Difficulty varies by model. Screen and back-glass repair tutorials for Android devices from Samsung, Google Pixel, Xiaomi, Oppo, and Vivo.",
         checks: [
             "Identify the exact model code and whether the device opens from the back glass or front display.",
             "Back up data and check official model-specific safety and disassembly guidance.",
@@ -240,8 +228,8 @@ const defaultDetails = {
     gpu: {
         name: "Graphics card (GPU)",
         category: "PC Component — Teardown Manual",
-        difficulty: "Advanced",
-        badgeClass: "badge-advanced",
+        difficulty: "Difficult",
+        badgeClass: "badge-difficult",
         description: "Advanced hardware guides for cleaning fin stacks, repasting the GPU die, replacing thermal pads, and checking fans.",
         checks: [
             "Measure exact thermal pad thicknesses (e.g. 1.0mm vs 1.5mm) so VRAM and VRMs make proper cooler contact.",
@@ -432,13 +420,25 @@ const fixes = {
     }
 };
 
-// Catalog Search & Filtering
+// Reduced-motion-aware scrolling
+const prefersReducedMotion = window.matchMedia
+    ? window.matchMedia('(prefers-reduced-motion: reduce)')
+    : null;
+
+function scrollBehavior() {
+    return prefersReducedMotion && prefersReducedMotion.matches ? 'auto' : 'smooth';
+}
+
+// Catalog Search & Filtering (URL-synced)
+const searchForm = document.getElementById('searchForm');
 const search = document.getElementById('searchInput');
 const cards = [...document.querySelectorAll('.product')];
 const chips = [...document.querySelectorAll('.chip')];
 const empty = document.getElementById('empty');
 const catalogCount = document.getElementById('catalogCount');
 const resetFiltersBtn = document.getElementById('resetFiltersBtn');
+const productsGrid = document.getElementById('productsGrid');
+const validCategories = new Set(chips.map(chip => chip.dataset.filter));
 let active = 'all';
 
 function updateCategoryCounts() {
@@ -467,29 +467,64 @@ function filterProducts() {
     resetFiltersBtn.hidden = !(q || active !== 'all');
 }
 
-document.getElementById('searchForm').addEventListener('submit', e => {
-    e.preventDefault();
+function setActiveCategory(category) {
+    active = validCategories.has(category) ? category : 'all';
+    chips.forEach(chip => chip.setAttribute('aria-pressed', String(chip.dataset.filter === active)));
+}
+
+function buildFilterUrl() {
+    const url = new URL(window.location.href);
+    const q = search.value.trim();
+    if (q) url.searchParams.set('q', q);
+    else url.searchParams.delete('q');
+    if (active !== 'all') url.searchParams.set('category', active);
+    else url.searchParams.delete('category');
+    return url;
+}
+
+function syncFilterUrl(mode = 'replace') {
+    const url = buildFilterUrl();
+    if (url.href === window.location.href) return;
+    if (mode === 'push') history.pushState({ filters: true }, '', url);
+    else history.replaceState({ filters: true }, '', url);
+}
+
+function applyFiltersFromUrl() {
+    const params = new URLSearchParams(window.location.search);
+    search.value = params.get('q') || '';
+    setActiveCategory(params.get('category') || 'all');
     filterProducts();
-    document.getElementById('productsGrid').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+searchForm.addEventListener('submit', event => {
+    event.preventDefault();
+    filterProducts();
+    syncFilterUrl('replace');
+    productsGrid.scrollIntoView({ behavior: scrollBehavior(), block: 'start' });
 });
 
-search.addEventListener('input', filterProducts);
+search.addEventListener('input', () => {
+    filterProducts();
+    syncFilterUrl('replace');
+});
 
 chips.forEach(chip => chip.addEventListener('click', () => {
-    active = chip.dataset.filter;
-    chips.forEach(c => c.setAttribute('aria-pressed', String(c === chip)));
+    setActiveCategory(chip.dataset.filter);
     filterProducts();
+    syncFilterUrl('push');
 }));
 
 resetFiltersBtn.addEventListener('click', () => {
     search.value = '';
-    active = 'all';
-    chips.forEach(c => c.setAttribute('aria-pressed', String(c.dataset.filter === 'all')));
+    setActiveCategory('all');
     filterProducts();
+    syncFilterUrl('push');
 });
 
+window.addEventListener('popstate', applyFiltersFromUrl);
+
 updateCategoryCounts();
-filterProducts();
+applyFiltersFromUrl();
 
 // Toast Notifications
 const toast = document.getElementById('toast');
@@ -502,10 +537,10 @@ function notify(message) {
     toastTimer = setTimeout(() => { toast.style.display = 'none'; }, 4500);
 }
 
-// Cloud Links from Firestore
-async function loadCloudLinks() {
+// Cloud Links from Firestore (optional enhancement)
+async function loadCloudLinks(module) {
     try {
-        const snapshot = await getDocs(collection(db, 'devices'));
+        const snapshot = await module.getDocs(module.collection(module.db, 'devices'));
         snapshot.forEach(deviceDocument => {
             const key = deviceDocument.id;
             if (!Object.hasOwn(details, key)) return;
@@ -523,58 +558,417 @@ async function loadCloudLinks() {
     }
 }
 
-// Account & Saved Guides
+// Account Dialog & Dynamic Firebase Loading
+const accountDialog = document.getElementById('accountSection');
 const accountStatus = document.getElementById('accountStatus');
 const accountForm = document.getElementById('accountForm');
+const accountFormError = document.getElementById('accountFormError');
+const accountEmail = document.getElementById('accountEmail');
+const accountPassword = document.getElementById('accountPassword');
 const accountToggle = document.getElementById('accountToggle');
 const accountDrawer = document.getElementById('accountDrawer');
+const accountClose = document.getElementById('accountClose');
+const accountOpenBtn = document.getElementById('accountOpenBtn');
+const signInButton = document.getElementById('signInButton');
+const createAccountButton = document.getElementById('createAccountButton');
 const signOutButton = document.getElementById('signOutButton');
 const savedGuidesSection = document.getElementById('savedGuidesSection');
 const savedGuidesList = document.getElementById('savedGuides');
 const savedGuidesEmpty = document.getElementById('savedGuidesEmpty');
 const savedGuideKeys = new Set();
+
+const FIREBASE_TIMEOUT_MS = 8000;
+const AUTH_READY_TIMEOUT_MS = 10000;
+const AUTH_BUTTON_LABELS = {
+    'sign-in': { idle: 'Sign in', busy: 'Signing in…' },
+    'sign-up': { idle: 'Create account', busy: 'Creating account…' }
+};
+
 let currentUser = null;
 let openModalDeviceKey = null;
+let lastAccountTrigger = null;
+let firebase = null;
+let firebasePromise = null;
+let firebaseFailed = false;
+let firebaseInitialized = false;
+let authReady = false;
+let authBusy = false;
+
+function loadFirebase() {
+    if (firebase) return Promise.resolve(firebase);
+    if (firebasePromise) return firebasePromise;
+
+    firebasePromise = new Promise(resolve => {
+        let settled = false;
+        const settle = value => {
+            if (settled) return;
+            settled = true;
+            clearTimeout(timer);
+            resolve(value);
+        };
+        const timer = setTimeout(() => {
+            if (settled) return;
+            console.error('Firebase module timed out while loading.');
+            settle(null);
+            handleFirebaseUnavailable();
+        }, FIREBASE_TIMEOUT_MS);
+
+        import('./firebase.js').then(module => {
+            if (settled) return;
+            firebase = module;
+            settle(module);
+            initFirebase(module);
+        }).catch(error => {
+            console.error('Firebase module could not be loaded.', error);
+            settle(null);
+            handleFirebaseUnavailable();
+        });
+    });
+
+    return firebasePromise;
+}
+
+function initFirebase(module) {
+    if (firebaseInitialized) return;
+    firebaseInitialized = true;
+    loadCloudLinks(module);
+
+    const authTimeout = setTimeout(() => {
+        if (authReady) return;
+        authReady = true;
+        setAuthStatus('Sign-in is taking longer than expected. Check your connection and try again.');
+        setAuthButtonsBusy(false);
+    }, AUTH_READY_TIMEOUT_MS);
+
+    module.onAuthStateChanged(module.auth, user => {
+        clearTimeout(authTimeout);
+        authReady = true;
+        currentUser = user;
+        if (user) {
+            savedGuideKeys.clear();
+            setAuthStatus(`Signed in as ${user.email || 'your account'}.`);
+            applyAuthUi(user);
+            loadSavedGuides(module, user);
+        } else {
+            savedGuideKeys.clear();
+            setAuthStatus('Sign in to save repair guides across your devices.');
+            applyAuthUi(null);
+        }
+    }, error => {
+        clearTimeout(authTimeout);
+        console.error('Firebase Authentication state could not be read.', error);
+        handleFirebaseUnavailable();
+    });
+}
+
+function setAuthStatus(message) {
+    if (accountStatus) accountStatus.textContent = message;
+}
+
+function setAuthButtonsBusy(busy, action = 'sign-in') {
+    authBusy = busy;
+    [[signInButton, 'sign-in'], [createAccountButton, 'sign-up']].forEach(([button, buttonAction]) => {
+        if (!button) return;
+        button.disabled = busy || Boolean(currentUser) || firebaseFailed || !authReady;
+        const loading = busy && buttonAction === action;
+        button.classList.toggle('is-loading', loading);
+        button.setAttribute('aria-busy', String(loading));
+        button.textContent = loading
+            ? AUTH_BUTTON_LABELS[buttonAction].busy
+            : AUTH_BUTTON_LABELS[buttonAction].idle;
+    });
+}
+
+function handleFirebaseUnavailable() {
+    firebaseFailed = true;
+    authReady = false;
+    setAuthStatus('Account sign-in is unavailable right now. Saved guides are off; all repair guides still work.');
+    accountForm.hidden = false;
+    accountDrawer.hidden = false;
+    accountToggle.hidden = true;
+    accountToggle.disabled = true;
+    signOutButton.hidden = true;
+    savedGuidesSection.hidden = true;
+    [accountEmail, accountPassword, signInButton, createAccountButton].forEach(el => {
+        if (el) el.disabled = true;
+    });
+    if (signInButton) signInButton.classList.remove('is-loading');
+    if (createAccountButton) createAccountButton.classList.remove('is-loading');
+    if (accountOpenBtn) accountOpenBtn.textContent = 'Saved guides unavailable';
+    const navAccountLink = document.querySelector('#nav [data-open-account]');
+    if (navAccountLink) navAccountLink.textContent = 'Saved guides';
+    clearAccountError();
+}
+
+function applyAuthUi(user) {
+    const signedIn = Boolean(user);
+    accountForm.hidden = signedIn;
+    signOutButton.hidden = !signedIn;
+    savedGuidesSection.hidden = !signedIn;
+    accountToggle.hidden = signedIn;
+    if (signedIn) {
+        accountDrawer.hidden = true;
+        signOutButton.disabled = false;
+    } else {
+        accountDrawer.hidden = false;
+        accountToggle.disabled = false;
+        accountEmail.disabled = false;
+        accountPassword.disabled = false;
+    }
+    setAuthButtonsBusy(false);
+    updateAccountToggleLabel();
+    updateAccountTriggerLabel();
+    renderSavedGuides();
+}
 
 function updateAccountToggleLabel() {
     const isOpen = !accountDrawer.hidden;
     accountToggle.setAttribute('aria-expanded', String(isOpen));
-    if (currentUser) {
-        accountToggle.textContent = isOpen
-            ? 'Hide saved'
-            : `Saved (${savedGuideKeys.size})`;
+    accountToggle.textContent = isOpen ? 'Hide sign-in options' : 'Show sign-in options';
+}
+
+function updateAccountTriggerLabel() {
+    if (accountOpenBtn && !firebaseFailed) {
+        if (currentUser) {
+            const count = savedGuideKeys.size;
+            accountOpenBtn.textContent = count ? `Saved guides (${count})` : 'Saved guides';
+        } else {
+            accountOpenBtn.textContent = 'Sign in to save guides';
+        }
+    }
+    const navAccountLink = document.querySelector('#nav [data-open-account]');
+    if (navAccountLink) {
+        const count = savedGuideKeys.size;
+        navAccountLink.textContent = currentUser && count ? `Saved guides (${count})` : 'Saved guides';
+    }
+}
+
+function clearAccountError() {
+    if (!accountFormError) return;
+    accountFormError.hidden = true;
+    accountFormError.textContent = '';
+    [accountEmail, accountPassword].forEach(input => {
+        if (!input) return;
+        input.removeAttribute('aria-invalid');
+        input.removeAttribute('aria-describedby');
+    });
+}
+
+function markAccountFieldInvalid(field) {
+    if (!field) return;
+    field.setAttribute('aria-invalid', 'true');
+    field.setAttribute('aria-describedby', 'accountFormError');
+}
+
+function showAccountError(message, field = null) {
+    if (!accountFormError) return;
+    accountFormError.textContent = message;
+    accountFormError.hidden = false;
+    if (field) {
+        markAccountFieldInvalid(field);
+        field.focus();
     } else {
-        accountToggle.textContent = isOpen ? 'Hide sign in' : 'Sign in / Save';
+        accountFormError.focus();
     }
 }
 
 function setAccountDrawerOpen(open, focusEmail = false) {
     accountDrawer.hidden = !open;
     updateAccountToggleLabel();
-    if (open && focusEmail && !currentUser) {
-        document.getElementById('accountEmail').focus();
+    if (open && focusEmail && !currentUser && accountEmail && !accountEmail.disabled) {
+        accountEmail.focus({ preventScroll: true });
     }
+}
+
+function openAccountDialog(trigger = null) {
+    lastAccountTrigger = trigger || document.activeElement;
+    if (isMenuOpen()) setMenuOpen(false);
+    clearAccountError();
+    if (typeof accountDialog.showModal === 'function') {
+        if (!accountDialog.open) accountDialog.showModal();
+    } else {
+        accountDialog.setAttribute('open', '');
+    }
+    const focusEmail = !currentUser && !firebaseFailed && !accountEmail.disabled && !accountDrawer.hidden;
+    const focusTarget = focusEmail ? accountEmail : accountClose;
+    if (focusTarget) focusTarget.focus({ preventScroll: true });
+}
+
+function closeAccountDialog() {
+    if (typeof accountDialog.close === 'function' && accountDialog.open) {
+        accountDialog.close();
+    } else if (accountDialog.hasAttribute('open')) {
+        accountDialog.removeAttribute('open');
+        accountDialog.dispatchEvent(new Event('close'));
+    }
+}
+
+function isAccountDialogOpen() {
+    return accountDialog.open || accountDialog.hasAttribute('open');
 }
 
 accountToggle.addEventListener('click', () => {
     setAccountDrawerOpen(accountDrawer.hidden);
 });
 
-document.querySelectorAll('[data-open-account]').forEach(link => {
-    link.addEventListener('click', () => {
-        setAccountDrawerOpen(true, !currentUser);
+accountClose.addEventListener('click', closeAccountDialog);
+
+document.querySelectorAll('[data-open-account]').forEach(trigger => {
+    trigger.addEventListener('click', event => {
+        event.preventDefault();
+        openAccountDialog(trigger);
     });
+});
+
+accountDialog.addEventListener('click', event => {
+    if (event.target === accountDialog) closeAccountDialog();
+});
+
+accountDialog.addEventListener('close', () => {
+    const trigger = lastAccountTrigger;
+    lastAccountTrigger = null;
+    clearAccountError();
+
+    let target = trigger;
+    if (target && target.closest && target.closest('#nav')) {
+        target = document.getElementById('menuToggle');
+    }
+    const openDialog = document.querySelector('dialog[open]');
+    if (openDialog) {
+        if (target && target.closest && target.closest('dialog') === openDialog) {
+            target.focus({ preventScroll: true });
+        }
+        return;
+    }
+    if (!target || !target.isConnected || target.getClientRects().length === 0) {
+        target = accountOpenBtn;
+    }
+    if (target && typeof target.focus === 'function') target.focus({ preventScroll: true });
+});
+
+accountEmail.addEventListener('input', () => {
+    accountEmail.removeAttribute('aria-invalid');
+    accountEmail.removeAttribute('aria-describedby');
+    if (accountPassword.getAttribute('aria-invalid') !== 'true') {
+        accountFormError.hidden = true;
+        accountFormError.textContent = '';
+    }
+});
+
+accountPassword.addEventListener('input', () => {
+    accountPassword.removeAttribute('aria-invalid');
+    accountPassword.removeAttribute('aria-describedby');
+    if (accountEmail.getAttribute('aria-invalid') !== 'true') {
+        accountFormError.hidden = true;
+        accountFormError.textContent = '';
+    }
+});
+
+function getAuthErrorMessage(error, action) {
+    const code = error?.code || '';
+    if (code === 'auth/email-already-in-use') return 'An account with this email already exists. Try signing in instead.';
+    if (code === 'auth/invalid-email') return 'Please enter a valid email address.';
+    if (code === 'auth/weak-password') return 'Password must be at least 6 characters long.';
+    if (code === 'auth/missing-password') return 'Enter your password.';
+    if (code === 'auth/invalid-credential' || code === 'auth/wrong-password' || code === 'auth/user-not-found') {
+        return 'Incorrect email or password. Please check your details and try again.';
+    }
+    if (code === 'auth/too-many-requests') return 'Too many attempts. Please wait a moment before trying again.';
+    if (code === 'auth/network-request-failed') return 'Network error. Check your internet connection and try again.';
+    if (code === 'auth/user-disabled') return 'This account has been disabled. Contact support for help.';
+    return action === 'sign-up'
+        ? 'Could not create your account. Please check your details and try again.'
+        : 'Could not sign in. Please check your email and password.';
+}
+
+accountForm.addEventListener('submit', async event => {
+    event.preventDefault();
+    if (authBusy) return;
+    clearAccountError();
+
+    const action = event.submitter?.dataset.action === 'sign-up' ? 'sign-up' : 'sign-in';
+    const email = accountEmail.value.trim();
+    const password = accountPassword.value;
+    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+    if (!email) {
+        showAccountError('Enter your email address.', accountEmail);
+        return;
+    }
+    if (!emailPattern.test(email)) {
+        showAccountError('Enter a valid email address, like you@example.com.', accountEmail);
+        return;
+    }
+    if (!password) {
+        showAccountError('Enter your password.', accountPassword);
+        return;
+    }
+    if (password.length < 6) {
+        showAccountError('Password must be at least 6 characters.', accountPassword);
+        return;
+    }
+
+    setAuthButtonsBusy(true, action);
+    const module = await loadFirebase();
+    if (!module) {
+        setAuthButtonsBusy(false);
+        handleFirebaseUnavailable();
+        return;
+    }
+
+    try {
+        if (action === 'sign-up') {
+            await module.createUserWithEmailAndPassword(module.auth, email, password);
+            notify('Account created and signed in.');
+        } else {
+            await module.signInWithEmailAndPassword(module.auth, email, password);
+            notify('Signed in successfully.');
+        }
+        accountForm.reset();
+    } catch (error) {
+        console.error(`Firebase ${action === 'sign-up' ? 'account creation' : 'sign-in'} failed.`, error);
+        const message = getAuthErrorMessage(error, action);
+        const code = error?.code || '';
+        if (code === 'auth/invalid-email' || code === 'auth/email-already-in-use') {
+            showAccountError(message, accountEmail);
+        } else if (code === 'auth/invalid-credential' || code === 'auth/wrong-password' || code === 'auth/user-not-found') {
+            markAccountFieldInvalid(accountEmail);
+            showAccountError(message, accountPassword);
+        } else if (code === 'auth/weak-password' || code === 'auth/missing-password') {
+            showAccountError(message, accountPassword);
+        } else {
+            showAccountError(message, null);
+        }
+        notify(message);
+    } finally {
+        setAuthButtonsBusy(false);
+    }
+});
+
+signOutButton.addEventListener('click', async () => {
+    if (!firebase) {
+        notify('Account sign-in is unavailable right now.');
+        return;
+    }
+    signOutButton.disabled = true;
+    try {
+        await firebase.signOut(firebase.auth);
+        notify('Signed out.');
+    } catch (error) {
+        console.error('Sign-out failed.', error);
+        signOutButton.disabled = false;
+        notify('Could not sign out. Please try again.');
+    }
 });
 
 function syncSaveButtonState(button, isSaved) {
     if (!button) return;
+    const device = details[button.dataset.product];
     const label = button.querySelector('.save-label');
-    if (label) {
-        label.textContent = isSaved ? 'Saved' : 'Save';
-    } else {
-        button.textContent = isSaved ? 'Saved' : 'Save';
-    }
+    if (label) label.textContent = isSaved ? 'Saved' : 'Save';
+    else button.textContent = isSaved ? 'Saved' : 'Save';
     button.setAttribute('aria-pressed', String(isSaved));
+    if (device) button.setAttribute('aria-label', `Save ${device.name} guide`);
 }
 
 function renderSavedGuides() {
@@ -594,12 +988,14 @@ function renderSavedGuides() {
         openButton.type = 'button';
         openButton.dataset.openGuide = key;
         openButton.textContent = 'Open guide';
+        openButton.setAttribute('aria-label', `Open ${device.name} guide`);
 
         const removeButton = document.createElement('button');
         removeButton.className = 'smallbtn';
         removeButton.type = 'button';
         removeButton.dataset.removeGuide = key;
         removeButton.textContent = 'Remove';
+        removeButton.setAttribute('aria-label', `Remove ${device.name} from saved guides`);
 
         item.append(name, openButton, removeButton);
         savedGuidesList.append(item);
@@ -610,19 +1006,22 @@ function renderSavedGuides() {
     });
 
     if (openModalDeviceKey) {
+        const modalDevice = details[openModalDeviceKey];
         const isSaved = savedGuideKeys.has(openModalDeviceKey);
         modalSaveBtn.textContent = isSaved ? 'Saved to account' : 'Save guide';
         modalSaveBtn.setAttribute('aria-pressed', String(isSaved));
+        if (modalDevice) modalSaveBtn.setAttribute('aria-label', `Save ${modalDevice.name} guide`);
     }
 
     updateAccountToggleLabel();
+    updateAccountTriggerLabel();
 }
 
-async function loadSavedGuides(user) {
+async function loadSavedGuides(module, user) {
     savedGuideKeys.clear();
     renderSavedGuides();
     try {
-        const snapshot = await getDocs(collection(db, 'users', user.uid, 'savedDevices'));
+        const snapshot = await module.getDocs(module.collection(module.db, 'users', user.uid, 'savedDevices'));
         if (currentUser?.uid !== user.uid) return;
         snapshot.forEach(savedDevice => {
             if (Object.hasOwn(details, savedDevice.id)) savedGuideKeys.add(savedDevice.id);
@@ -631,103 +1030,43 @@ async function loadSavedGuides(user) {
     } catch (error) {
         console.error('Could not load this account’s saved guides.', error);
         if (currentUser?.uid === user.uid) {
-            accountStatus.textContent = 'Signed in, but saved guides could not be loaded.';
+            setAuthStatus('Signed in, but saved guides could not be loaded.');
             notify('Could not load your saved guides. Check your connection and Firebase setup.');
         }
     }
 }
 
-function getAuthErrorMessage(error, action) {
-    const code = error?.code || '';
-    if (code === 'auth/email-already-in-use') return 'An account with this email already exists. Try signing in instead.';
-    if (code === 'auth/invalid-email') return 'Please enter a valid email address.';
-    if (code === 'auth/weak-password') return 'Password must be at least 6 characters long.';
-    if (code === 'auth/invalid-credential' || code === 'auth/wrong-password' || code === 'auth/user-not-found') {
-        return 'Incorrect email or password. Please check your details and try again.';
-    }
-    if (code === 'auth/too-many-requests') return 'Too many attempts. Please wait a moment before trying again.';
-    if (code === 'auth/network-request-failed') return 'Network error. Check your internet connection and try again.';
-    return action === 'sign-up'
-        ? 'Could not create your account. Please check your details and try again.'
-        : 'Could not sign in. Please check your email and password.';
-}
+async function toggleSavedGuide(key, triggerButton = null) {
+    if (!Object.hasOwn(details, key)) return;
+    const device = details[key];
+    if (triggerButton) triggerButton.disabled = true;
+    const module = await loadFirebase();
+    if (triggerButton) triggerButton.disabled = false;
 
-accountForm.addEventListener('submit', async event => {
-    event.preventDefault();
-    const action = event.submitter?.dataset.action;
-    const email = document.getElementById('accountEmail').value.trim();
-    const password = document.getElementById('accountPassword').value;
-    const buttons = accountForm.querySelectorAll('button[type="submit"]');
-    buttons.forEach(button => { button.disabled = true; });
-
-    try {
-        if (action === 'sign-up') {
-            await createUserWithEmailAndPassword(auth, email, password);
-            notify('Account created and signed in.');
-        } else {
-            await signInWithEmailAndPassword(auth, email, password);
-            notify('Signed in successfully.');
-        }
-        accountForm.reset();
-    } catch (error) {
-        console.error(`Firebase ${action === 'sign-up' ? 'account creation' : 'sign-in'} failed.`, error);
-        notify(getAuthErrorMessage(error, action));
-    } finally {
-        buttons.forEach(button => { button.disabled = false; });
-    }
-});
-
-signOutButton.addEventListener('click', async () => {
-    try {
-        await signOut(auth);
-        notify('Signed out.');
-    } catch (error) {
-        console.error('Sign-out failed.', error);
-        notify('Could not sign out. Please try again.');
-    }
-});
-
-onAuthStateChanged(auth, user => {
-    currentUser = user;
-    accountForm.hidden = Boolean(user);
-    signOutButton.hidden = !user;
-    savedGuidesSection.hidden = !user;
-    savedGuideKeys.clear();
-    renderSavedGuides();
-
-    if (!user) {
-        accountStatus.textContent = 'Sign in to save repair guides across your devices.';
+    if (!module) {
+        notify('Saving guides is unavailable right now. Core repair guides still work.');
+        openAccountDialog(triggerButton);
         return;
     }
 
-    accountStatus.textContent = `Signed in as ${user.email || 'your account'}.`;
-    loadSavedGuides(user);
-}, error => {
-    console.error('Firebase Authentication state could not be read.', error);
-    accountStatus.textContent = 'Could not check account status. Please reload the page.';
-});
-
-async function toggleSavedGuide(key, triggerButton = null) {
-    if (!Object.hasOwn(details, key)) return;
     const user = currentUser;
     if (!user) {
         notify('Sign in or create an account to save this guide.');
-        setAccountDrawerOpen(true, true);
-        document.getElementById('accountSection').scrollIntoView({ behavior: 'smooth', block: 'center' });
+        openAccountDialog(triggerButton);
         return;
     }
 
     if (triggerButton) triggerButton.disabled = true;
     try {
-        const savedDeviceRef = doc(db, 'users', user.uid, 'savedDevices', key);
+        const savedDeviceRef = module.doc(module.db, 'users', user.uid, 'savedDevices', key);
         if (savedGuideKeys.has(key)) {
-            await deleteDoc(savedDeviceRef);
+            await module.deleteDoc(savedDeviceRef);
             if (currentUser?.uid === user.uid) savedGuideKeys.delete(key);
-            notify(`Removed ${details[key].name} from saved guides.`);
+            notify(`Removed ${device.name} from saved guides.`);
         } else {
-            await setDoc(savedDeviceRef, { deviceKey: key });
+            await module.setDoc(savedDeviceRef, { deviceKey: key });
             if (currentUser?.uid === user.uid) savedGuideKeys.add(key);
-            notify(`Saved ${details[key].name} to your account.`);
+            notify(`Saved ${device.name} to your account.`);
         }
         renderSavedGuides();
     } catch (error) {
@@ -743,12 +1082,13 @@ cards.forEach(card => {
     const cardBottom = card.querySelector('.card-bottom');
     if (!productKey || !cardBottom) return;
 
+    const deviceName = details[productKey]?.name || 'repair';
     const saveButton = document.createElement('button');
     saveButton.className = 'save-guide';
     saveButton.dataset.product = productKey;
     saveButton.type = 'button';
     saveButton.setAttribute('aria-pressed', 'false');
-    saveButton.setAttribute('aria-label', 'Save guide');
+    saveButton.setAttribute('aria-label', `Save ${deviceName} guide`);
     saveButton.innerHTML = `
         <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-bookmark"></use></svg>
         <span class="save-label">Save</span>
@@ -756,7 +1096,7 @@ cards.forEach(card => {
     cardBottom.append(saveButton);
 });
 
-document.getElementById('productsGrid').addEventListener('click', event => {
+productsGrid.addEventListener('click', event => {
     const saveButton = event.target.closest('.save-guide');
     if (saveButton) {
         event.stopPropagation();
@@ -773,7 +1113,9 @@ document.getElementById('productsGrid').addEventListener('click', event => {
 savedGuidesList.addEventListener('click', event => {
     const openButton = event.target.closest('[data-open-guide]');
     if (openButton) {
-        openGuideModal(openButton.dataset.openGuide);
+        const key = openButton.dataset.openGuide;
+        closeAccountDialog();
+        openGuideModal(key);
         return;
     }
 
@@ -894,8 +1236,6 @@ guideModal.addEventListener('close', () => {
     openModalDeviceKey = null;
 });
 
-loadCloudLinks();
-
 // Troubleshooting Assistant
 const deviceNotes = {
     console: 'For home consoles, check official network status pages and airflow vents before attempting recovery resets.',
@@ -911,58 +1251,111 @@ const deviceNotes = {
 
 document.getElementById('troubleForm').addEventListener('submit', e => {
     e.preventDefault();
-    const d = document.getElementById('device').value;
-    const s = document.getElementById('symptom').value;
+    const deviceSelect = document.getElementById('device');
+    const symptomSelect = document.getElementById('symptom');
+    const d = deviceSelect.value;
+    const s = symptomSelect.value;
     const notes = document.getElementById('notes').value.trim();
     const f = fixes[s];
-    if (!d || !f) return;
+    if (!d || !f) {
+        (!d ? deviceSelect : symptomSelect).focus();
+        return;
+    }
     const result = document.getElementById('solution');
-    result.innerHTML = `<h4>${esc(f.title)}</h4><p><strong>Device:</strong> ${esc(document.getElementById('device').selectedOptions[0].text)}</p><ol>${f.steps.map(step => `<li>${esc(step)}</li>`).join('')}</ol><p><strong>Device-specific note:</strong> ${esc(deviceNotes[d] || deviceNotes.other)}</p><p class="caution"><strong>Stop if:</strong> ${esc(f.caution)}</p>${notes ? `<p><strong>Your notes:</strong> ${esc(notes)}</p>` : ''}<p>If these checks do not help, record the exact model and any error code, then contact the manufacturer's support team or a qualified repair professional.</p>`;
+    result.innerHTML = `<h4>${esc(f.title)}</h4><p><strong>Device:</strong> ${esc(deviceSelect.selectedOptions[0].text)}</p><ol>${f.steps.map(step => `<li>${esc(step)}</li>`).join('')}</ol><p><strong>Device-specific note:</strong> ${esc(deviceNotes[d] || deviceNotes.other)}</p><p class="caution"><strong>Stop if:</strong> ${esc(f.caution)}</p>${notes ? `<p><strong>Your notes:</strong> ${esc(notes)}</p>` : ''}<p>If these checks do not help, record the exact model and any error code, then contact the manufacturer's support team or a qualified repair professional.</p>`;
     result.style.display = 'block';
-    result.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    result.scrollIntoView({ behavior: scrollBehavior(), block: 'nearest' });
 });
 
 // Mobile Navigation Toggle
 const menu = document.getElementById('menuToggle');
 const nav = document.getElementById('nav');
+const menuScrim = document.getElementById('menuScrim');
+let menuOpen = false;
+
+function isMenuOpen() {
+    return menuOpen;
+}
+
+function setMenuOpen(open, options = {}) {
+    if (!menu || !nav) return;
+    const { focusMenu = false } = options;
+    menuOpen = Boolean(open);
+    nav.classList.toggle('open', menuOpen);
+    menu.setAttribute('aria-expanded', String(menuOpen));
+    menu.setAttribute('aria-label', menuOpen ? 'Close navigation menu' : 'Open navigation menu');
+    const menuLabel = menu.querySelector('.menu-label');
+    if (menuLabel) menuLabel.textContent = menuOpen ? 'Close' : 'Menu';
+    if (menuScrim) menuScrim.hidden = !menuOpen;
+    document.documentElement.classList.toggle('menu-open', menuOpen);
+    document.body.classList.toggle('menu-open', menuOpen);
+
+    [document.getElementById('main'), document.querySelector('footer'), document.querySelector('.skip')].forEach(el => {
+        if (el) el.inert = menuOpen;
+    });
+
+    if (menuOpen) {
+        const firstLink = nav.querySelector('a[href]');
+        if (firstLink) firstLink.focus({ preventScroll: true });
+    } else if (focusMenu) {
+        menu.focus({ preventScroll: true });
+    }
+}
 
 if (menu && nav) {
-    const menuLabel = menu.querySelector('.menu-label');
-    const isMenuOpen = () => nav.classList.contains('open');
-
-    function setMenuOpen(open, focusMenu = false) {
-        nav.classList.toggle('open', open);
-        menu.setAttribute('aria-expanded', String(open));
-        menu.setAttribute('aria-label', open ? 'Close navigation menu' : 'Open navigation menu');
-        if (menuLabel) menuLabel.textContent = open ? 'Close' : 'Menu';
-        if (!open && focusMenu) menu.focus({ preventScroll: true });
-    }
+    const topbar = menu.closest('.topbar') || document.querySelector('.topbar');
 
     menu.addEventListener('click', () => {
         setMenuOpen(!isMenuOpen());
     });
 
-    nav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
-        setMenuOpen(false, true);
-    }));
+    if (menuScrim) {
+        menuScrim.addEventListener('click', () => {
+            setMenuOpen(false, { focusMenu: true });
+        });
+    }
+
+    nav.addEventListener('click', event => {
+        const link = event.target.closest('a');
+        if (!link) return;
+        if (link.hasAttribute('data-open-account')) return;
+        setMenuOpen(false);
+    });
+
+    if (topbar) {
+        topbar.addEventListener('click', event => {
+            if (!isMenuOpen()) return;
+            const control = event.target.closest('a, button');
+            if (!control) return;
+            if (control === menu || control === document.getElementById('themeToggle')) return;
+            if (control.closest('#nav')) return;
+            setMenuOpen(false);
+        });
+
+        topbar.addEventListener('keydown', event => {
+            if (event.key !== 'Tab' || !isMenuOpen()) return;
+            const focusables = [...topbar.querySelectorAll('a[href], button:not([disabled])')]
+                .filter(el => el.getClientRects().length > 0);
+            if (!focusables.length) return;
+            const first = focusables[0];
+            const last = focusables[focusables.length - 1];
+            if (event.shiftKey) {
+                if (document.activeElement === first || !topbar.contains(document.activeElement)) {
+                    event.preventDefault();
+                    last.focus();
+                }
+            } else if (document.activeElement === last) {
+                event.preventDefault();
+                first.focus();
+            }
+        });
+    }
 
     document.addEventListener('keydown', event => {
         if (event.key === 'Escape' && isMenuOpen()) {
-            setMenuOpen(false, true);
+            event.preventDefault();
+            setMenuOpen(false, { focusMenu: true });
         }
-    });
-
-    document.addEventListener('click', event => {
-        if (!isMenuOpen()) return;
-        const target = event.target;
-        if (nav.contains(target) || menu.contains(target)) return;
-        const interactive = target.closest && target.closest('a, button, input, select, textarea, [tabindex]');
-        if (interactive && !interactive.closest('.theme-toggle')) {
-            setMenuOpen(false);
-            return;
-        }
-        if (target.closest && target.closest('.theme-toggle')) return;
-        setMenuOpen(false, true);
     });
 
     const desktopNav = window.matchMedia('(min-width: 1000px)');
@@ -972,3 +1365,7 @@ if (menu && nav) {
     if (desktopNav.addEventListener) desktopNav.addEventListener('change', closeOnDesktop);
     else if (desktopNav.addListener) desktopNav.addListener(closeOnDesktop);
 }
+
+// Start core UI first; load the optional Firebase account module in the background.
+setAuthButtonsBusy(false);
+loadFirebase();

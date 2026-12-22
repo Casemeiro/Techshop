@@ -3,7 +3,6 @@
 
     var STORAGE_KEY = 'nextech-theme';
     var MODES = ['light', 'dark', 'system'];
-    var NEXT = { light: 'dark', dark: 'system', system: 'light' };
     var LABELS = { light: 'Light', dark: 'Dark', system: 'System' };
     var THEME_COLORS = { light: '#edfae6', dark: '#111315' };
 
@@ -31,15 +30,26 @@
         return value;
     }
 
+    function nextMode(value) {
+        if (value === 'system') {
+            // From System, make the first tap visibly change the resolved theme.
+            return resolveTheme('system') === 'dark' ? 'light' : 'dark';
+        }
+        var resolved = resolveTheme('system');
+        // System -> opposite resolved -> other explicit -> System (e.g. light OS: System, Dark, Light).
+        return value === resolved ? 'system' : resolved;
+    }
+
     var mode = readMode();
 
     function apply() {
         var theme = resolveTheme(mode);
+        var next = nextMode(mode);
         root.setAttribute('data-theme', theme);
         root.setAttribute('data-theme-mode', mode);
         if (meta) meta.setAttribute('content', THEME_COLORS[theme]);
         if (button) {
-            var label = 'Theme: ' + LABELS[mode] + '. Switch to ' + LABELS[NEXT[mode]];
+            var label = 'Theme: ' + LABELS[mode] + '. Switch to ' + LABELS[next];
             button.setAttribute('aria-label', label);
             button.setAttribute('title', label);
         }
@@ -49,7 +59,7 @@
 
     if (button) {
         button.addEventListener('click', function () {
-            mode = NEXT[mode];
+            mode = nextMode(mode);
             saveMode(mode);
             apply();
         });
