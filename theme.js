@@ -3,7 +3,6 @@
 
     var STORAGE_KEY = 'nextech-theme';
     var MODES = ['light', 'dark', 'system'];
-    var NEXT = { light: 'dark', dark: 'system', system: 'light' };
     var LABELS = { light: 'Light', dark: 'Dark', system: 'System' };
     var THEME_COLORS = { light: '#edfae6', dark: '#111315' };
 
@@ -31,33 +30,85 @@
         return value;
     }
 
-    var mode = readMode();
+    function nextMode(value) {
+        if (value === 'system') {
+            // From System, make the first tap visibly change the resolved theme.
+            return resolveTheme('system') === 'dark' ? 'light' : 'dark';
+        }
+        var resolved = resolveTheme('system');
+        // System -> opposite resolved -> other explicit -> System (e.g. light OS: System, Dark, Light).
+        return value === resolved ? 'system' : resolved;
+    }
 
-    function apply() {
+    var mode = readMode();
+    var transitionOverride = null;
+
+    function suppressTransitions() {
+        if (!document.head) return;
+        if (transitionOverride && transitionOverride.parentNode) {
+            transitionOverride.parentNode.removeChild(transitionOverride);
+        }
+        var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        transitionOverride = document.createElement('style');
+        transitionOverride.textContent = '*,*::before,*::after{transition:none !important}' +
+            (reduce ? '' : '.theme-toggle .theme-icon{transition:opacity 300ms cubic-bezier(0.2,0,0,1),scale 300ms cubic-bezier(0.2,0,0,1),filter 300ms cubic-bezier(0.2,0,0,1) !important}');
+        document.head.appendChild(transitionOverride);
+    }
+
+    function releaseTransitions() {
+        var style = transitionOverride;
+        if (!style) return;
+        var remove = function () {
+            if (style.parentNode) style.parentNode.removeChild(style);
+            if (transitionOverride === style) transitionOverride = null;
+        };
+        if (typeof requestAnimationFrame === 'function') {
+            requestAnimationFrame(function () {
+                requestAnimationFrame(remove);
+            });
+        } else {
+            remove();
+        }
+    }
+
+    function commit() {
         var theme = resolveTheme(mode);
+        var next = nextMode(mode);
         root.setAttribute('data-theme', theme);
         root.setAttribute('data-theme-mode', mode);
         if (meta) meta.setAttribute('content', THEME_COLORS[theme]);
         if (button) {
-            var label = 'Theme: ' + LABELS[mode] + '. Switch to ' + LABELS[NEXT[mode]];
+            var label = 'Theme: ' + LABELS[mode] + '. Switch to ' + LABELS[next];
             button.setAttribute('aria-label', label);
             button.setAttribute('title', label);
         }
     }
 
-    apply();
+    function apply(suppress) {
+        if (!suppress) {
+            commit();
+            return;
+        }
+        suppressTransitions();
+        commit();
+        // Flush styles while transitions are off so the new theme commits without smearing colors.
+        void document.documentElement.offsetHeight;
+        releaseTransitions();
+    }
+
+    apply(false);
 
     if (button) {
         button.addEventListener('click', function () {
-            mode = NEXT[mode];
+            mode = nextMode(mode);
             saveMode(mode);
-            apply();
+            apply(true);
         });
     }
 
     if (media) {
         var onSchemeChange = function () {
-            if (mode === 'system') apply();
+            if (mode === 'system') apply(true);
         };
         if (media.addEventListener) {
             media.addEventListener('change', onSchemeChange);

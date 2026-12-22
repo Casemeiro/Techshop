@@ -3,11 +3,12 @@
 
 <head>
     <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <meta name="theme-color" content="#111315">
     <meta name="description" content="Find repair guides, explore device teardowns, and troubleshoot your tech with confidence.">
     <title>NEXTECH — Your tech, understood.</title>
     <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://www.gstatic.com" crossorigin>
     <script>
         (function () {
             var mode = 'system';
@@ -34,7 +35,7 @@
         <div class="wrap navrow">
             <a class="brand" href="#home" aria-label="NEXTECH home">
                 <svg class="logo" viewBox="0 0 285 64" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
-                    <polygon points="32,4 56.25,18 32,32 7.75,18" fill="#a7f36b"/>
+                    <polygon points="32,4 56.25,18 32,32 7.75,18" style="fill:var(--logo-accent,#2f7d12)"/>
                     <g fill="none" stroke="currentColor" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round">
                         <polygon points="32,4 56.25,18 56.25,46 32,60 7.75,46 7.75,18"/>
                         <polyline points="7.75,18 32,32 56.25,18"/>
@@ -44,16 +45,8 @@
                     <path style="fill:var(--logo-accent,#2f7d12)" d="M172 23.35H180.02V45.1H185.4V23.35H193.4V18.9H172Z M200.69 45.1H218.25V40.65H206.05V34.06H217.3V29.68H206.05V23.35H218.21V18.9H200.69Z M237.6 45.45C244.21 45.45 248.29 41 248.88 36.13H243.45C242.92 38.98 240.67 40.68 237.69 40.68C233.64 40.68 230.88 37.7 230.88 32.02C230.88 26.46 233.61 23.32 237.7 23.32C240.69 23.32 242.94 25 243.43 27.85H248.87C248.09 21.96 243.56 18.55 237.6 18.55C230.69 18.55 225.43 23.46 225.43 32.02C225.43 40.53 230.62 45.45 237.6 45.45Z M256.39 45.1H261.75V33.93H273.15V45.1H278.53V18.9H273.15V29.49H261.75V18.9H256.39Z"/>
                 </svg>
             </a>
-            <button class="menu" id="menuToggle" type="button" aria-expanded="false" aria-controls="nav">
-                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-menu"></use></svg>
-                Menu
-            </button>
-            <nav id="nav" aria-label="Main navigation">
-                <a href="#products">Repair catalog</a>
-                <a href="#troubleshoot">Troubleshoot</a>
-                <a href="#accountSection" data-open-account>Saved guides</a>
-                <a href="bubble/">Interface lab</a>
-                <button class="theme-toggle" id="themeToggle" type="button" aria-label="Theme: System. Switch to Light" title="Theme: System. Switch to Light">
+            <div class="nav-shell">
+                <button class="theme-toggle" id="themeToggle" type="button" aria-label="Theme: System. Change theme" title="Theme: System. Change theme">
                     <svg class="icon theme-icon theme-icon-light" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#icon-sun"></use></svg>
                     <svg class="icon theme-icon theme-icon-dark" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#icon-moon"></use></svg>
                     <svg class="icon theme-icon theme-icon-system" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#icon-monitor"></use></svg>
@@ -65,42 +58,129 @@
                     Find a repair guide
                     <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-arrow-right"></use></svg>
                 </a>
-            </nav>
+                <button class="menu" id="menuToggle" type="button" aria-expanded="false" aria-controls="nav" aria-label="Open navigation menu">
+                    <svg class="icon menu-icon-open" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-menu"></use></svg>
+                    <svg class="icon menu-icon-close" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-close"></use></svg>
+                    <span class="menu-label">Menu</span>
+                </button>
+                <nav id="nav" aria-label="Main navigation">
+                    <a href="#products">Repair catalog</a>
+                    <a href="#troubleshoot">Troubleshoot</a>
+                    <a href="#accountSection" data-open-account aria-haspopup="dialog">Saved guides</a>
+                    <a class="menu-cta" href="#products">
+                        Find a repair guide
+                        <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-arrow-right"></use></svg>
+                    </a>
+                </nav>
+            </div>
         </div>
     </header>
+    <div class="menu-scrim" id="menuScrim" hidden aria-hidden="true"></div>
 
     <main id="main">
         <section class="hero" id="home">
             <div class="wrap hero-grid">
-                <div>
-                    <div class="eyebrow">Your community repair &amp; tech hub</div>
+                <div class="hero-copy-col">
+                    <div class="eyebrow">Repair guides &amp; safe first checks</div>
                     <h1>Fix your tech.<br><em>Understood.</em></h1>
-                    <p class="hero-copy">Access repair manuals, explore device teardowns, and save useful guides to your personal account.</p>
+                    <p class="hero-copy">Repair guides and safe first checks.</p>
                     <div class="actions">
-                        <a class="btn primary" href="#products">
-                            Explore device guides
-                            <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-arrow-right"></use></svg>
+                        <a class="btn primary" href="#troubleshoot">
+                            Troubleshoot
+                            <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-wrench"></use></svg>
                         </a>
-                        <a class="btn secondary" href="#accountSection" data-open-account>
-                            <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-bookmark"></use></svg>
-                            Sign in to save guides
+                        <a class="btn secondary" href="#products">
+                            Browse guides
+                            <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-arrow-right"></use></svg>
                         </a>
                     </div>
                 </div>
                 <aside class="hero-art" aria-label="Stylised hardware teardown preview">
                     <div class="art-top"><span>REPAIR / FIELD NOTES</span><span class="status">12 device guides</span></div>
                     <div class="console" role="img" aria-label="Stylised console and circuit illustration">
-                        <div class="hero-blueprint">
-                            <div class="blueprint-chip"></div>
-                            <div class="blueprint-lines"><span></span><span></span><span></span></div>
-                            <div class="blueprint-unit"></div>
-                        </div>
+                        <svg class="hero-blueprint-svg" viewBox="0 0 240 106" width="100%" aria-hidden="true" focusable="false" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg">
+                            <defs>
+                                <linearGradient id="hero-unit-gradient" x1="0" y1="0" x2="1" y2="0">
+                                    <stop offset="0" class="hero-unit-grad-1"/>
+                                    <stop offset="0.48" class="hero-unit-grad-2"/>
+                                    <stop offset="1" class="hero-unit-grad-3"/>
+                                </linearGradient>
+                            </defs>
+                            <rect x="58.89" y="39" width="28" height="28" rx="5.1" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.27"/>
+                            <rect x="64.62" y="44.73" width="16.54" height="16.54" rx="1.9" fill="none" stroke="var(--accent-border-strong)" stroke-width="0.95"/>
+                            <rect x="98.35" y="46" width="26.74" height="1.27" rx="0.64" fill="var(--line)"/>
+                            <rect x="98.35" y="52.36" width="35.65" height="1.27" rx="0.64" fill="var(--accent)" opacity="0.7"/>
+                            <rect x="98.35" y="58.71" width="26.74" height="1.27" rx="0.64" fill="var(--line)"/>
+                            <path d="M150.56 23.72 H172.21 A8.9 8.9 0 0 1 181.11 32.62 V77.19 A5.1 5.1 0 0 1 176.01 82.29 H154.36 A8.9 8.9 0 0 1 145.46 73.39 V28.82 A5.1 5.1 0 0 1 150.56 23.72 Z" transform="translate(3.82 3.82)" fill="var(--unit-shadow-color)"/>
+                            <path d="M150.56 23.72 H172.21 A8.9 8.9 0 0 1 181.11 32.62 V77.19 A5.1 5.1 0 0 1 176.01 82.29 H154.36 A8.9 8.9 0 0 1 145.46 73.39 V28.82 A5.1 5.1 0 0 1 150.56 23.72 Z" fill="url(#hero-unit-gradient)" stroke="var(--unit-border)" stroke-width="1.59"/>
+                        </svg>
                     </div>
                     <div class="art-bottom">
                         <div><strong>Make your gear last longer.</strong><span>Teardowns and fixes for devices you own.</span></div>
                         <span class="art-code">NX / 012</span>
                     </div>
                 </aside>
+            </div>
+        </section>
+
+        <section class="section support" id="troubleshoot">
+            <div class="wrap support-grid">
+                <div class="intro">
+                    <h2>Something not working?<br>Start with the basics.</h2>
+                    <p>Pick a device and symptom for safe, practical first checks.</p>
+                    <div class="warning">
+                        <span class="warning-icon" aria-hidden="true">
+                            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-warning"></use></svg>
+                        </span>
+                        <div><strong>Safety first.</strong> Unplug power. Never open a power supply or swollen battery. Stop if it smells burnt or is wet.</div>
+                    </div>
+                </div>
+                <div class="toolbox">
+                    <h3>Troubleshooting assistant</h3>
+                    <p>Tell NEXTECH what is going wrong to see suggested checks.</p>
+                    <form id="troubleForm" aria-label="Troubleshooting assistant">
+                        <div class="formrow">
+                            <div class="field"><label for="device">Device</label>
+                                <select id="device" name="device" required>
+                                    <option value="">Choose device</option>
+                                    <option value="console">Home console</option>
+                                    <option value="handheld">Handheld</option>
+                                    <option value="phone">Smartphone</option>
+                                    <option value="tablet">Tablet / iPad</option>
+                                    <option value="laptop">Laptop / Desktop</option>
+                                    <option value="audio">Headphones</option>
+                                    <option value="gpu">Graphics card</option>
+                                    <option value="controller">Controller / Keys</option>
+                                    <option value="other">Other device</option>
+                                </select>
+                            </div>
+                            <div class="field"><label for="symptom">Symptom</label>
+                                <select id="symptom" name="symptom" required>
+                                    <option value="">Pick symptom</option>
+                                    <option value="power">Won't turn on</option>
+                                    <option value="internet">Won't connect to Wi-Fi</option>
+                                    <option value="slow">Running slowly</option>
+                                    <option value="sound">No sound</option>
+                                    <option value="heat">Overheating</option>
+                                    <option value="battery">Battery / charging issue</option>
+                                    <option value="display">No picture / display issue</option>
+                                </select>
+                            </div>
+                        </div>
+                        <details class="support-details">
+                            <summary>Add extra details (optional)</summary>
+                            <div class="field">
+                                <label class="sr-only" for="notes">Extra details (optional)</label>
+                                <textarea id="notes" name="notes" autocomplete="off" placeholder="What have you tried? Any error message?…"></textarea>
+                            </div>
+                        </details>
+                        <button class="btn primary" type="submit">
+                            Show suggested checks
+                            <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-arrow-right"></use></svg>
+                        </button>
+                    </form>
+                    <div class="solution" id="solution" role="status" aria-live="polite"></div>
+                </div>
             </div>
         </section>
 
@@ -131,21 +211,20 @@
             <div class="wrap">
                 <div class="head">
                     <div>
-                        <div class="eyebrow">The Repair Catalog</div>
                         <h2>What device are you fixing today?</h2>
-                        <p>Search our repository to review repairability, key teardown checks, parts stores, and attached YouTube video tutorials.</p>
+                        <p>Search 12 device guides for repairability, safety checks, parts stores, and video tutorials.</p>
                     </div>
                 </div>
                 <form class="searchbox" id="searchForm" role="search">
                     <div class="searchfield">
                         <svg class="icon search-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-search"></use></svg>
-                        <input id="searchInput" type="search" placeholder="Search devices e.g. PlayStation, Switch, iPhone, Earbuds" aria-label="Search repair guides">
+                        <input id="searchInput" name="q" type="search" autocomplete="off" placeholder="Search devices…" aria-label="Search repair guides">
                     </div>
                     <button class="btn primary" type="submit">Search catalog</button>
                 </form>
 
                 <div class="ifixit-layout">
-                    <aside class="sidebar-filters">
+                    <aside class="sidebar-filters" aria-label="Device categories">
                         <h3>Device Categories</h3>
                         <div class="filters" role="group" aria-label="Filter repair guides">
                             <button class="chip" data-filter="all" aria-pressed="true" type="button">
@@ -181,70 +260,20 @@
                         </div>
                     </aside>
 
-                    <div>
-                        <div class="account-panel" id="accountSection">
-                            <div class="account-bar">
-                                <div class="account-summary">
-                                    <span class="account-badge" aria-hidden="true">
-                                        <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-user"></use></svg>
-                                    </span>
-                                    <div>
-                                        <h3>Your saved guides</h3>
-                                        <p id="accountStatus" role="status" aria-live="polite">Connecting to your account…</p>
-                                    </div>
-                                </div>
-                                <div class="account-bar-actions">
-                                    <button class="smallbtn" id="accountToggle" type="button" aria-expanded="false" aria-controls="accountDrawer">Sign in / Manage</button>
-                                    <button class="smallbtn" id="signOutButton" type="button" hidden>Sign out</button>
-                                </div>
-                            </div>
-
-                            <div class="account-drawer" id="accountDrawer" hidden>
-                                <p class="account-note">Create an account or sign in to keep your saved repair guides synced across your devices.</p>
-                                <form id="accountForm">
-                                    <div class="account-grid">
-                                        <div class="field">
-                                            <label for="accountEmail">Email</label>
-                                            <input id="accountEmail" type="email" autocomplete="email" placeholder="you@example.com" required>
-                                        </div>
-                                        <div class="field">
-                                            <label for="accountPassword">Password (at least 6 characters)</label>
-                                            <input id="accountPassword" type="password" minlength="6" autocomplete="current-password" placeholder="••••••" required>
-                                        </div>
-                                        <div class="account-actions">
-                                            <button class="btn primary" id="signInButton" type="submit" data-action="sign-in">Sign in</button>
-                                            <button class="btn secondary" id="createAccountButton" type="submit" data-action="sign-up">Create account</button>
-                                        </div>
-                                    </div>
-                                </form>
-                                <section id="savedGuidesSection" aria-labelledby="savedGuidesHeading" hidden>
-                                    <h4 id="savedGuidesHeading">Saved repair guides</h4>
-                                    <p id="savedGuidesEmpty">You have not saved any guides yet. Use “Save” on any device card below.</p>
-                                    <ul id="savedGuides"></ul>
-                                </section>
-                            </div>
-                        </div>
-
+                    <div class="catalog-main">
                         <div class="catalog-meta">
                             <span id="catalogCount" aria-live="polite">Showing 12 of 12 guides</span>
-                            <button class="reset-link" id="resetFiltersBtn" type="button" hidden>Clear filters</button>
+                            <div class="catalog-meta-actions">
+                                <button class="linkbtn" id="accountOpenBtn" type="button" data-open-account aria-haspopup="dialog">Sign in to save guides</button>
+                                <button class="reset-link" id="resetFiltersBtn" type="button" hidden>Clear filters</button>
+                            </div>
                         </div>
+                        <p class="difficulty-legend" id="difficultyLegend"><strong>Difficulty:</strong> Easy · Moderate · Difficult</p>
 
-                        <div class="products" id="productsGrid" aria-live="polite">
-                            <article class="product" data-category="gaming" data-product="ps5" data-search="playstation 5 ps5 console gaming sony thermal hdmi" contenteditable="false">
+                        <div class="products" id="productsGrid">
+                            <article class="product" data-category="gaming" data-product="ps5" data-search="playstation 5 ps5 console gaming sony thermal hdmi">
                                 <div class="product-art">
                                     <span class="art-label">Teardown &amp; Repair</span>
-                                    <div class="art-meta">
-                                        <span class="repair-badge badge-moderate">Moderate</span>
-                                        <span class="meta-tag">
-                                            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-clock"></use></svg>
-                                            ~45 min
-                                        </span>
-                                        <span class="meta-tag">
-                                            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-guide"></use></svg>
-                                            4 guides
-                                        </span>
-                                    </div>
                                     <div class="art-visual">
                                         <svg class="device-svg" viewBox="0 0 120 120" aria-hidden="true">
                                             <ellipse cx="60" cy="107" rx="24" ry="3.2" fill="var(--ico-shadow)"/>
@@ -259,31 +288,26 @@
                                 </div>
                                 <div class="product-info">
                                     <div class="category">Gaming Console</div>
-                                    <h3>PlayStation 5</h3>
-                                    <p>Faceplate removal, liquid metal &amp; thermal cleaning, fan maintenance, and M.2 SSD expansion.</p>
-                                    <div class="card-bottom">
-                                        <button class="btn primary view-btn detail" data-product="ps5" type="button">
-                                            View guide
-                                            <svg class="icon icon-xs" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-arrow-right"></use></svg>
-                                        </button>
-                                    </div>
-                                </div>
-                            </article>
-
-                            <article class="product" data-category="gaming" data-product="xbox" data-search="xbox series x s console gaming microsoft thermal fan power" contenteditable="false">
-                                <div class="product-art">
-                                    <span class="art-label">Cooling Service</span>
+                                    <h3><button class="card-title-btn detail" data-product="ps5" type="button" aria-label="View PlayStation 5 guide">PlayStation 5 <svg class="icon icon-xs card-chevron" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-arrow-right"></use></svg></button></h3>
                                     <div class="art-meta">
                                         <span class="repair-badge badge-moderate">Moderate</span>
                                         <span class="meta-tag">
                                             <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-clock"></use></svg>
-                                            ~40 min
+                                            ~45 min
                                         </span>
                                         <span class="meta-tag">
                                             <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-guide"></use></svg>
-                                            3 guides
+                                            4 guides
                                         </span>
                                     </div>
+                                    <p>Faceplate removal, liquid metal &amp; thermal cleaning, fan maintenance, and M.2 SSD expansion.</p>
+                                    <div class="card-bottom"></div>
+                                </div>
+                            </article>
+
+                            <article class="product" data-category="gaming" data-product="xbox" data-search="xbox series x s console gaming microsoft thermal fan power">
+                                <div class="product-art">
+                                    <span class="art-label">Cooling Service</span>
                                     <div class="art-visual">
                                         <svg class="device-svg" viewBox="0 0 120 120" aria-hidden="true">
                                             <ellipse cx="60" cy="105" rx="21" ry="3.2" fill="var(--ico-shadow)"/>
@@ -297,31 +321,26 @@
                                 </div>
                                 <div class="product-info">
                                     <div class="category">Gaming Console</div>
-                                    <h3>Xbox Series X|S</h3>
-                                    <p>Chassis disassembly, heatsink dust clearing, internal PSU diagnostics, and HDMI port checks.</p>
-                                    <div class="card-bottom">
-                                        <button class="btn primary view-btn detail" data-product="xbox" type="button">
-                                            View guide
-                                            <svg class="icon icon-xs" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-arrow-right"></use></svg>
-                                        </button>
-                                    </div>
-                                </div>
-                            </article>
-
-                            <article class="product" data-category="gaming" data-product="switch" data-search="nintendo switch oled lite handheld console joycon battery screen" contenteditable="false">
-                                <div class="product-art">
-                                    <span class="art-label">Modular Repair</span>
+                                    <h3><button class="card-title-btn detail" data-product="xbox" type="button" aria-label="View Xbox Series X|S guide">Xbox Series X|S <svg class="icon icon-xs card-chevron" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-arrow-right"></use></svg></button></h3>
                                     <div class="art-meta">
                                         <span class="repair-badge badge-moderate">Moderate</span>
                                         <span class="meta-tag">
                                             <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-clock"></use></svg>
-                                            ~30 min
+                                            ~40 min
                                         </span>
                                         <span class="meta-tag">
                                             <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-guide"></use></svg>
-                                            5 guides
+                                            3 guides
                                         </span>
                                     </div>
+                                    <p>Chassis disassembly, heatsink dust clearing, internal PSU diagnostics, and HDMI port checks.</p>
+                                    <div class="card-bottom"></div>
+                                </div>
+                            </article>
+
+                            <article class="product" data-category="gaming" data-product="switch" data-search="nintendo switch oled lite handheld console joycon battery screen">
+                                <div class="product-art">
+                                    <span class="art-label">Modular Repair</span>
                                     <div class="art-visual">
                                         <svg class="device-svg" viewBox="0 0 120 120" aria-hidden="true">
                                             <rect x="36" y="34" width="48" height="52" rx="5" fill="var(--ico-deep)" stroke="var(--ico-line)" stroke-width="2"/>
@@ -339,31 +358,26 @@
                                 </div>
                                 <div class="product-info">
                                     <div class="category">Handheld Console</div>
-                                    <h3>Nintendo Switch</h3>
-                                    <p>Joy-Con rail and stick swaps, thermal paste refresh, game card reader, and battery replacement.</p>
-                                    <div class="card-bottom">
-                                        <button class="btn primary view-btn detail" data-product="switch" type="button">
-                                            View guide
-                                            <svg class="icon icon-xs" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-arrow-right"></use></svg>
-                                        </button>
-                                    </div>
-                                </div>
-                            </article>
-
-                            <article class="product" data-category="mobile" data-product="iphone" data-search="iphone smartphone mobile phone apple ios screen battery" contenteditable="false">
-                                <div class="product-art">
-                                    <span class="art-label">Screen Replacement</span>
+                                    <h3><button class="card-title-btn detail" data-product="switch" type="button" aria-label="View Nintendo Switch guide">Nintendo Switch <svg class="icon icon-xs card-chevron" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-arrow-right"></use></svg></button></h3>
                                     <div class="art-meta">
-                                        <span class="repair-badge badge-variable">Variable</span>
+                                        <span class="repair-badge badge-moderate">Moderate</span>
                                         <span class="meta-tag">
                                             <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-clock"></use></svg>
-                                            ~35 min
+                                            ~30 min
                                         </span>
                                         <span class="meta-tag">
                                             <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-guide"></use></svg>
-                                            4 guides
+                                            5 guides
                                         </span>
                                     </div>
+                                    <p>Joy-Con rail and stick swaps, thermal paste refresh, game card reader, and battery replacement.</p>
+                                    <div class="card-bottom"></div>
+                                </div>
+                            </article>
+
+                            <article class="product" data-category="mobile" data-product="iphone" data-search="iphone smartphone mobile phone apple ios screen battery">
+                                <div class="product-art">
+                                    <span class="art-label">Screen Replacement</span>
                                     <div class="art-visual">
                                         <svg class="device-svg" viewBox="0 0 120 120" aria-hidden="true">
                                             <defs>
@@ -381,31 +395,26 @@
                                 </div>
                                 <div class="product-info">
                                     <div class="category">Smartphone</div>
-                                    <h3>iPhone</h3>
-                                    <p>Step-by-step display assembly replacement, battery pull-tab swaps, and Lightning/USB-C port cleaning.</p>
-                                    <div class="card-bottom">
-                                        <button class="btn primary view-btn detail" data-product="iphone" type="button">
-                                            View guide
-                                            <svg class="icon icon-xs" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-arrow-right"></use></svg>
-                                        </button>
-                                    </div>
-                                </div>
-                            </article>
-
-                            <article class="product" data-category="mobile" data-product="android" data-search="android smartphone mobile phone samsung galaxy pixel xiaomi oppo vivo" contenteditable="false">
-                                <div class="product-art">
-                                    <span class="art-label">Screen Replacement</span>
+                                    <h3><button class="card-title-btn detail" data-product="iphone" type="button" aria-label="View iPhone guide">iPhone <svg class="icon icon-xs card-chevron" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-arrow-right"></use></svg></button></h3>
                                     <div class="art-meta">
-                                        <span class="repair-badge badge-variable">Model-specific</span>
+                                        <span class="repair-badge badge-moderate">Moderate</span>
                                         <span class="meta-tag">
                                             <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-clock"></use></svg>
-                                            ~40 min
+                                            ~35 min
                                         </span>
                                         <span class="meta-tag">
                                             <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-guide"></use></svg>
-                                            5 guides
+                                            4 guides
                                         </span>
                                     </div>
+                                    <p>Step-by-step display assembly replacement, battery pull-tab swaps, and Lightning/USB-C port cleaning.</p>
+                                    <div class="card-bottom"></div>
+                                </div>
+                            </article>
+
+                            <article class="product" data-category="mobile" data-product="android" data-search="android smartphone mobile phone samsung galaxy pixel xiaomi oppo vivo">
+                                <div class="product-art">
+                                    <span class="art-label">Screen Replacement</span>
                                     <div class="art-visual">
                                         <svg class="device-svg" viewBox="0 0 120 120" aria-hidden="true">
                                             <defs>
@@ -423,31 +432,26 @@
                                 </div>
                                 <div class="product-info">
                                     <div class="category">Smartphone</div>
-                                    <h3>Android phone</h3>
-                                    <p>Screen and back-glass replacement tutorials for Samsung Galaxy, Pixel, Xiaomi, and other models.</p>
-                                    <div class="card-bottom">
-                                        <button class="btn primary view-btn detail" data-product="android" type="button">
-                                            View guide
-                                            <svg class="icon icon-xs" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-arrow-right"></use></svg>
-                                        </button>
-                                    </div>
-                                </div>
-                            </article>
-
-                            <article class="product" data-category="mobile" data-product="tablet" data-search="tablet ipad galaxy tab screen battery adhesive digitizer" contenteditable="false">
-                                <div class="product-art">
-                                    <span class="art-label">Display &amp; Battery</span>
+                                    <h3><button class="card-title-btn detail" data-product="android" type="button" aria-label="View Android phone guide">Android phone <svg class="icon icon-xs card-chevron" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-arrow-right"></use></svg></button></h3>
                                     <div class="art-meta">
-                                        <span class="repair-badge badge-difficult">Difficult</span>
+                                        <span class="repair-badge badge-moderate">Moderate</span>
                                         <span class="meta-tag">
                                             <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-clock"></use></svg>
-                                            ~60 min
+                                            ~40 min
                                         </span>
                                         <span class="meta-tag">
                                             <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-guide"></use></svg>
-                                            3 guides
+                                            5 guides
                                         </span>
                                     </div>
+                                    <p>Screen and back-glass replacement tutorials for Samsung Galaxy, Pixel, Xiaomi, and other models.</p>
+                                    <div class="card-bottom"></div>
+                                </div>
+                            </article>
+
+                            <article class="product" data-category="mobile" data-product="tablet" data-search="tablet ipad galaxy tab screen battery adhesive digitizer">
+                                <div class="product-art">
+                                    <span class="art-label">Display &amp; Battery</span>
                                     <div class="art-visual">
                                         <svg class="device-svg" viewBox="0 0 120 120" aria-hidden="true">
                                             <rect x="22" y="30" width="76" height="60" rx="8" fill="var(--ico-fill)" stroke="var(--ico-line)" stroke-width="2"/>
@@ -462,31 +466,26 @@
                                 </div>
                                 <div class="product-info">
                                     <div class="category">Tablet</div>
-                                    <h3>Tablet / iPad</h3>
-                                    <p>Safe heat-assisted adhesive loosening, digitizer cable routing, and large-cell battery precautions.</p>
-                                    <div class="card-bottom">
-                                        <button class="btn primary view-btn detail" data-product="tablet" type="button">
-                                            View guide
-                                            <svg class="icon icon-xs" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-arrow-right"></use></svg>
-                                        </button>
-                                    </div>
-                                </div>
-                            </article>
-
-                            <article class="product" data-category="pc" data-product="laptop" data-search="gaming laptop pc notebook computer ram ssd battery thermal" contenteditable="false">
-                                <div class="product-art">
-                                    <span class="art-label">Thermal &amp; Upgrades</span>
+                                    <h3><button class="card-title-btn detail" data-product="tablet" type="button" aria-label="View Tablet / iPad guide">Tablet / iPad <svg class="icon icon-xs card-chevron" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-arrow-right"></use></svg></button></h3>
                                     <div class="art-meta">
-                                        <span class="repair-badge badge-moderate">Moderate</span>
+                                        <span class="repair-badge badge-difficult">Difficult</span>
                                         <span class="meta-tag">
                                             <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-clock"></use></svg>
-                                            ~50 min
+                                            ~60 min
                                         </span>
                                         <span class="meta-tag">
                                             <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-guide"></use></svg>
                                             3 guides
                                         </span>
                                     </div>
+                                    <p>Safe heat-assisted adhesive loosening, digitizer cable routing, and large-cell battery precautions.</p>
+                                    <div class="card-bottom"></div>
+                                </div>
+                            </article>
+
+                            <article class="product" data-category="pc" data-product="laptop" data-search="gaming laptop pc notebook computer ram ssd battery thermal">
+                                <div class="product-art">
+                                    <span class="art-label">Thermal &amp; Upgrades</span>
                                     <div class="art-visual">
                                         <svg class="device-svg" viewBox="0 0 120 120" aria-hidden="true">
                                             <g class="ico-lid">
@@ -500,31 +499,26 @@
                                 </div>
                                 <div class="product-info">
                                     <div class="category">Laptop / PC</div>
-                                    <h3>Gaming laptop</h3>
-                                    <p>Fan cleaning instructions, thermal paste upgrades, and RAM/NVMe SSD modular installation manuals.</p>
-                                    <div class="card-bottom">
-                                        <button class="btn primary view-btn detail" data-product="laptop" type="button">
-                                            View guide
-                                            <svg class="icon icon-xs" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-arrow-right"></use></svg>
-                                        </button>
-                                    </div>
-                                </div>
-                            </article>
-
-                            <article class="product" data-category="pc" data-product="gpu" data-search="graphics card gpu pc component nvidia amd radeon geforce thermal pads" contenteditable="false">
-                                <div class="product-art">
-                                    <span class="art-label">Teardown &amp; Repaste</span>
+                                    <h3><button class="card-title-btn detail" data-product="laptop" type="button" aria-label="View Gaming laptop guide">Gaming laptop <svg class="icon icon-xs card-chevron" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-arrow-right"></use></svg></button></h3>
                                     <div class="art-meta">
-                                        <span class="repair-badge badge-advanced">Advanced</span>
+                                        <span class="repair-badge badge-moderate">Moderate</span>
                                         <span class="meta-tag">
                                             <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-clock"></use></svg>
-                                            ~55 min
+                                            ~50 min
                                         </span>
                                         <span class="meta-tag">
                                             <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-guide"></use></svg>
-                                            2 guides
+                                            3 guides
                                         </span>
                                     </div>
+                                    <p>Fan cleaning instructions, thermal paste upgrades, and RAM/NVMe SSD modular installation manuals.</p>
+                                    <div class="card-bottom"></div>
+                                </div>
+                            </article>
+
+                            <article class="product" data-category="pc" data-product="gpu" data-search="graphics card gpu pc component nvidia amd radeon geforce thermal pads">
+                                <div class="product-art">
+                                    <span class="art-label">Teardown &amp; Repaste</span>
                                     <div class="art-visual">
                                         <svg class="device-svg" viewBox="0 0 120 120" aria-hidden="true">
                                             <rect x="16" y="42" width="88" height="36" rx="5" fill="var(--ico-fill)" stroke="var(--ico-line)" stroke-width="2"/>
@@ -550,31 +544,26 @@
                                 </div>
                                 <div class="product-info">
                                     <div class="category">PC Component</div>
-                                    <h3>Graphics card (GPU)</h3>
-                                    <p>Thermal pad thickness matching, heatsink repasting, fan header checks, and power rail diagnostics.</p>
-                                    <div class="card-bottom">
-                                        <button class="btn primary view-btn detail" data-product="gpu" type="button">
-                                            View guide
-                                            <svg class="icon icon-xs" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-arrow-right"></use></svg>
-                                        </button>
-                                    </div>
-                                </div>
-                            </article>
-
-                            <article class="product" data-category="audio" data-product="headphones" data-search="wireless headphones headset audio bluetooth earpad battery" contenteditable="false">
-                                <div class="product-art">
-                                    <span class="art-label">Battery &amp; Pads</span>
+                                    <h3><button class="card-title-btn detail" data-product="gpu" type="button" aria-label="View Graphics card (GPU) guide">Graphics card (GPU) <svg class="icon icon-xs card-chevron" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-arrow-right"></use></svg></button></h3>
                                     <div class="art-meta">
                                         <span class="repair-badge badge-difficult">Difficult</span>
                                         <span class="meta-tag">
                                             <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-clock"></use></svg>
-                                            ~45 min
+                                            ~55 min
                                         </span>
                                         <span class="meta-tag">
                                             <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-guide"></use></svg>
                                             2 guides
                                         </span>
                                     </div>
+                                    <p>Thermal pad thickness matching, heatsink repasting, fan header checks, and power rail diagnostics.</p>
+                                    <div class="card-bottom"></div>
+                                </div>
+                            </article>
+
+                            <article class="product" data-category="audio" data-product="headphones" data-search="wireless headphones headset audio bluetooth earpad battery">
+                                <div class="product-art">
+                                    <span class="art-label">Battery &amp; Pads</span>
                                     <div class="art-visual">
                                         <svg class="device-svg" viewBox="0 0 120 120" aria-hidden="true">
                                             <path d="M24 68V52a36 36 0 0 1 72 0v16h-8V52a28 28 0 0 0-56 0v16z" fill="var(--ico-line)" stroke="var(--ico-dim)" stroke-width="2" stroke-linejoin="round"/>
@@ -587,31 +576,26 @@
                                 </div>
                                 <div class="product-info">
                                     <div class="category">Audio</div>
-                                    <h3>Wireless headphones</h3>
-                                    <p>Ear-pad cushion replacements, headband hinge fixes, battery swaps, and Bluetooth troubleshooting.</p>
-                                    <div class="card-bottom">
-                                        <button class="btn primary view-btn detail" data-product="headphones" type="button">
-                                            View guide
-                                            <svg class="icon icon-xs" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-arrow-right"></use></svg>
-                                        </button>
-                                    </div>
-                                </div>
-                            </article>
-
-                            <article class="product" data-category="audio" data-product="earbuds" data-search="wireless earbuds airpods galaxy buds charging case audio mesh clean" contenteditable="false">
-                                <div class="product-art">
-                                    <span class="art-label">Cleaning &amp; Charging</span>
+                                    <h3><button class="card-title-btn detail" data-product="headphones" type="button" aria-label="View Wireless headphones guide">Wireless headphones <svg class="icon icon-xs card-chevron" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-arrow-right"></use></svg></button></h3>
                                     <div class="art-meta">
                                         <span class="repair-badge badge-difficult">Difficult</span>
                                         <span class="meta-tag">
                                             <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-clock"></use></svg>
-                                            ~25 min
+                                            ~45 min
                                         </span>
                                         <span class="meta-tag">
                                             <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-guide"></use></svg>
                                             2 guides
                                         </span>
                                     </div>
+                                    <p>Ear-pad cushion replacements, headband hinge fixes, battery swaps, and Bluetooth troubleshooting.</p>
+                                    <div class="card-bottom"></div>
+                                </div>
+                            </article>
+
+                            <article class="product" data-category="audio" data-product="earbuds" data-search="wireless earbuds airpods galaxy buds charging case audio mesh clean">
+                                <div class="product-art">
+                                    <span class="art-label">Cleaning &amp; Charging</span>
                                     <div class="art-visual">
                                         <svg class="device-svg" viewBox="0 0 120 120" aria-hidden="true">
                                             <rect x="36" y="58" width="48" height="36" rx="12" fill="var(--ico-fill)" stroke="var(--ico-line)" stroke-width="2"/>
@@ -630,31 +614,26 @@
                                 </div>
                                 <div class="product-info">
                                     <div class="category">Audio</div>
-                                    <h3>Wireless earbuds</h3>
-                                    <p>Acoustic mesh cleaning, charging contact restoration, pairing resets, and case battery guidance.</p>
-                                    <div class="card-bottom">
-                                        <button class="btn primary view-btn detail" data-product="earbuds" type="button">
-                                            View guide
-                                            <svg class="icon icon-xs" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-arrow-right"></use></svg>
-                                        </button>
-                                    </div>
-                                </div>
-                            </article>
-
-                            <article class="product" data-category="accessories" data-product="controller" data-search="gaming controller gamepad dualsense xbox stick drift accessory" contenteditable="false">
-                                <div class="product-art">
-                                    <span class="art-label">Stick Drift Fix</span>
+                                    <h3><button class="card-title-btn detail" data-product="earbuds" type="button" aria-label="View Wireless earbuds guide">Wireless earbuds <svg class="icon icon-xs card-chevron" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-arrow-right"></use></svg></button></h3>
                                     <div class="art-meta">
-                                        <span class="repair-badge badge-easy">Easy</span>
+                                        <span class="repair-badge badge-difficult">Difficult</span>
                                         <span class="meta-tag">
                                             <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-clock"></use></svg>
-                                            ~20 min
+                                            ~25 min
                                         </span>
                                         <span class="meta-tag">
                                             <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-guide"></use></svg>
                                             2 guides
                                         </span>
                                     </div>
+                                    <p>Acoustic mesh cleaning, charging contact restoration, pairing resets, and case battery guidance.</p>
+                                    <div class="card-bottom"></div>
+                                </div>
+                            </article>
+
+                            <article class="product" data-category="accessories" data-product="controller" data-search="gaming controller gamepad dualsense xbox stick drift accessory">
+                                <div class="product-art">
+                                    <span class="art-label">Stick Drift Fix</span>
                                     <div class="art-visual">
                                         <svg class="device-svg" viewBox="0 0 120 120" aria-hidden="true">
                                             <g transform="translate(60 65) scale(1.25) translate(-60 -65)">
@@ -672,31 +651,26 @@
                                 </div>
                                 <div class="product-info">
                                     <div class="category">Peripheral</div>
-                                    <h3>Gaming controller</h3>
-                                    <p>Joystick drift calibration, potentiometer cleaning, shell swaps, and trigger spring replacement.</p>
-                                    <div class="card-bottom">
-                                        <button class="btn primary view-btn detail" data-product="controller" type="button">
-                                            View guide
-                                            <svg class="icon icon-xs" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-arrow-right"></use></svg>
-                                        </button>
-                                    </div>
-                                </div>
-                            </article>
-
-                            <article class="product" data-category="accessories" data-product="keyboard" data-search="mechanical keyboard switches keycaps usb pcb stabilizer peripheral" contenteditable="false">
-                                <div class="product-art">
-                                    <span class="art-label">Switch Service</span>
+                                    <h3><button class="card-title-btn detail" data-product="controller" type="button" aria-label="View Gaming controller guide">Gaming controller <svg class="icon icon-xs card-chevron" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-arrow-right"></use></svg></button></h3>
                                     <div class="art-meta">
                                         <span class="repair-badge badge-easy">Easy</span>
                                         <span class="meta-tag">
                                             <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-clock"></use></svg>
-                                            ~30 min
+                                            ~20 min
                                         </span>
                                         <span class="meta-tag">
                                             <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-guide"></use></svg>
                                             2 guides
                                         </span>
                                     </div>
+                                    <p>Joystick drift calibration, potentiometer cleaning, shell swaps, and trigger spring replacement.</p>
+                                    <div class="card-bottom"></div>
+                                </div>
+                            </article>
+
+                            <article class="product" data-category="accessories" data-product="keyboard" data-search="mechanical keyboard switches keycaps usb pcb stabilizer peripheral">
+                                <div class="product-art">
+                                    <span class="art-label">Switch Service</span>
                                     <div class="art-visual">
                                         <svg class="device-svg" viewBox="0 0 120 120" aria-hidden="true">
                                             <rect x="14" y="40" width="92" height="44" rx="6" fill="var(--ico-fill)" stroke="var(--ico-line)" stroke-width="2"/>
@@ -724,14 +698,20 @@
                                 </div>
                                 <div class="product-info">
                                     <div class="category">Peripheral</div>
-                                    <h3>Mechanical keyboard</h3>
-                                    <p>Hot-swap and soldered switch replacement, chatter fixes, stabilizer tuning, and USB-C port checks.</p>
-                                    <div class="card-bottom">
-                                        <button class="btn primary view-btn detail" data-product="keyboard" type="button">
-                                            View guide
-                                            <svg class="icon icon-xs" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-arrow-right"></use></svg>
-                                        </button>
+                                    <h3><button class="card-title-btn detail" data-product="keyboard" type="button" aria-label="View Mechanical keyboard guide">Mechanical keyboard <svg class="icon icon-xs card-chevron" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-arrow-right"></use></svg></button></h3>
+                                    <div class="art-meta">
+                                        <span class="repair-badge badge-easy">Easy</span>
+                                        <span class="meta-tag">
+                                            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-clock"></use></svg>
+                                            ~30 min
+                                        </span>
+                                        <span class="meta-tag">
+                                            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-guide"></use></svg>
+                                            2 guides
+                                        </span>
                                     </div>
+                                    <p>Hot-swap and soldered switch replacement, chatter fixes, stabilizer tuning, and USB-C port checks.</p>
+                                    <div class="card-bottom"></div>
                                 </div>
                             </article>
 
@@ -742,97 +722,15 @@
             </div>
         </section>
 
-        <section class="section support" id="troubleshoot">
-            <div class="wrap support-grid">
-                <div class="intro">
-                    <div class="eyebrow">Support bay</div>
-                    <h2>Something not working?<br>Start with the basics.</h2>
-                    <p>Choose the device and symptom for a practical first-pass checklist modeled after open support wikis. These guides cover common issues.</p>
-                    <div class="warning">
-                        <span class="warning-icon" aria-hidden="true">
-                            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-warning"></use></svg>
-                        </span>
-                        <div><strong>Safety first</strong>Unplug equipment before checking external cables. Never open a power supply or swollen battery. If you smell burning or see liquid damage, stop using the device.</div>
-                    </div>
-                </div>
-                <div class="toolbox">
-                    <h3>Troubleshooting assistant</h3>
-                    <p>Tell NEXTECH what is going wrong to see suggested checks.</p>
-                    <form id="troubleForm">
-                        <div class="formrow">
-                            <div class="field"><label for="device">Device</label>
-                                <select id="device" required>
-                                    <option value="">Choose a device</option>
-                                    <option value="console">Home console (PS5 / Xbox)</option>
-                                    <option value="handheld">Handheld console (Switch)</option>
-                                    <option value="phone">Smartphone</option>
-                                    <option value="tablet">Tablet / iPad</option>
-                                    <option value="laptop">Laptop / Desktop PC</option>
-                                    <option value="audio">Headphones / Earbuds</option>
-                                    <option value="gpu">Graphics card</option>
-                                    <option value="controller">Controller / Keyboard</option>
-                                    <option value="other">Other device</option>
-                                </select>
-                            </div>
-                            <div class="field"><label for="symptom">Main symptom</label>
-                                <select id="symptom" required>
-                                    <option value="">Choose a symptom</option>
-                                    <option value="power">Won't turn on</option>
-                                    <option value="internet">Won't connect to Wi-Fi</option>
-                                    <option value="slow">Running slowly</option>
-                                    <option value="sound">No sound</option>
-                                    <option value="heat">Overheating</option>
-                                    <option value="battery">Battery / charging issue</option>
-                                    <option value="display">No picture / display issue</option>
-                                </select>
-                            </div>
-                        </div>
-                        <div class="field"><label for="notes">Extra details (optional)</label><textarea id="notes" placeholder="What have you tried? Any error message?"></textarea></div>
-                        <button class="btn primary" type="submit">
-                            Show suggested checks
-                            <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-arrow-right"></use></svg>
-                        </button>
-                    </form>
-                    <div class="solution" id="solution" role="status" aria-live="polite"></div>
-                </div>
-            </div>
-        </section>
-
-        <section class="section" id="how">
-            <div class="wrap">
-                <div class="head">
-                    <div>
-                        <div class="eyebrow">A clearer route through repairs</div>
-                        <h2>Three steps. Less guesswork.</h2>
-                        <p>Use NEXTECH as a starting point for diagnosing faults and preparing before you open a device.</p>
-                    </div>
-                </div>
-                <div class="howgrid">
-                    <article class="howitem"><span class="step">Step 01</span>
-                        <h3>Find your device</h3>
-                        <p>Search by device name or filter by category to jump straight to relevant teardown and repair notes.</p>
-                    </article>
-                    <article class="howitem"><span class="step">Step 02</span>
-                        <h3>Check parts &amp; difficulty</h3>
-                        <p>Review repairability ratings, safety checks, and curated video walkthroughs before ordering tools.</p>
-                    </article>
-                    <article class="howitem"><span class="step">Step 03</span>
-                        <h3>Take the next safe step</h3>
-                        <p>Run through basic troubleshooting first, and consult official support when a fault needs specialist tools.</p>
-                    </article>
-                </div>
-            </div>
-        </section>
-
-        <section class="section" style="padding-top:0">
+        <section class="section cta-section">
             <div class="wrap cta">
                 <div>
-                    <h2>Ready to bring your hardware back to life?</h2>
-                    <p>Start with the right guide, verify part compatibility, and repair at your own pace.</p>
+                    <h2>Still not sure where to start?</h2>
+                    <p>Answer two quick questions in the Support Bay for safe first checks.</p>
                 </div>
-                <a class="btn primary" href="#products">
-                    Browse repair guides
-                    <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-arrow-right"></use></svg>
+                <a class="btn primary" href="#troubleshoot">
+                    Start with your symptom
+                    <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-arrow-up"></use></svg>
                 </a>
             </div>
         </section>
@@ -843,7 +741,7 @@
             <div>
                 <a class="brand" href="#home" aria-label="NEXTECH home">
                     <svg class="logo" viewBox="0 0 285 64" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
-                        <polygon points="32,4 56.25,18 32,32 7.75,18" fill="#a7f36b"/>
+                        <polygon points="32,4 56.25,18 32,32 7.75,18" style="fill:var(--logo-accent,#2f7d12)"/>
                         <g fill="none" stroke="currentColor" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round">
                             <polygon points="32,4 56.25,18 56.25,46 32,60 7.75,46 7.75,18"/>
                             <polyline points="7.75,18 32,32 56.25,18"/>
@@ -858,7 +756,7 @@
             <div class="footlinks">
                 <a href="#products">Guides</a>
                 <a href="#troubleshoot">Troubleshooting</a>
-                <a href="bubble/">Interface lab</a>
+                <a href="bubble/">Interface lab (design demo)</a>
                 <a href="#home">
                     Back to top
                     <svg class="icon icon-xs" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-arrow-up"></use></svg>
@@ -866,6 +764,56 @@
             </div>
         </div>
     </footer>
+
+    <dialog class="account-dialog" id="accountSection" aria-labelledby="accountHeading">
+        <div class="account-shell">
+            <div class="modal-header account-header">
+                <div class="account-summary">
+                    <span class="account-badge" aria-hidden="true">
+                        <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-user"></use></svg>
+                    </span>
+                    <div>
+                        <h3 id="accountHeading">Your saved guides</h3>
+                        <p id="accountStatus" role="status" aria-live="polite">Connecting to your account…</p>
+                    </div>
+                </div>
+                <button class="modal-close" id="accountClose" type="button" aria-label="Close account dialog">
+                    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-close"></use></svg>
+                </button>
+            </div>
+            <div class="account-body">
+                <div class="account-bar-actions">
+                    <button class="smallbtn" id="accountToggle" type="button" aria-expanded="false" aria-controls="accountDrawer">Hide sign-in options</button>
+                    <button class="smallbtn" id="signOutButton" type="button" hidden>Sign out</button>
+                </div>
+                <div class="account-drawer" id="accountDrawer">
+                    <p class="account-note">Create an account or sign in to keep your saved repair guides synced across your devices.</p>
+                    <form id="accountForm" novalidate>
+                        <div class="account-grid">
+                            <div class="field">
+                                <label for="accountEmail">Email</label>
+                                <input id="accountEmail" name="email" type="email" autocomplete="email" spellcheck="false" placeholder="you@example.com" required>
+                            </div>
+                            <div class="field">
+                                <label for="accountPassword">Password (at least 6 characters)</label>
+                                <input id="accountPassword" name="password" type="password" minlength="6" autocomplete="current-password" placeholder="••••••" required>
+                            </div>
+                            <p class="form-error" id="accountFormError" role="alert" tabindex="-1" hidden></p>
+                            <div class="account-actions">
+                                <button class="btn primary" id="signInButton" type="submit" data-action="sign-in">Sign in</button>
+                                <button class="btn secondary" id="createAccountButton" type="submit" data-action="sign-up">Create account</button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+                <section id="savedGuidesSection" aria-labelledby="savedGuidesHeading" hidden>
+                    <h4 id="savedGuidesHeading">Saved repair guides</h4>
+                    <p id="savedGuidesEmpty">You have not saved any guides yet. Use “Save” on any device card.</p>
+                    <ul id="savedGuides"></ul>
+                </section>
+            </div>
+        </div>
+    </dialog>
 
     <dialog class="guide-modal" id="guideModal" aria-labelledby="modalTitle">
         <div class="modal-shell">
@@ -894,11 +842,9 @@
 
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-    <!-- Shared icon sprite: every icon is defined in icons.js. -->
+    <!-- Optional local configuration; account features load Firebase on demand. -->
+    <script>window.CONFIG = window.CONFIG || {};</script>
     <script src="icons.js"></script>
-    <!-- External Configuration (Loaded first) -->
-    <script src="config.js"></script>
-    <!-- Firebase and application code use browser ES modules. -->
     <script type="module" src="script.js"></script>
 </body>
 
