@@ -41,8 +41,37 @@
     }
 
     var mode = readMode();
+    var transitionOverride = null;
 
-    function apply() {
+    function suppressTransitions() {
+        if (!document.head) return;
+        if (transitionOverride && transitionOverride.parentNode) {
+            transitionOverride.parentNode.removeChild(transitionOverride);
+        }
+        var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        transitionOverride = document.createElement('style');
+        transitionOverride.textContent = '*,*::before,*::after{transition:none !important}' +
+            (reduce ? '' : '.theme-toggle .theme-icon{transition:opacity 300ms cubic-bezier(0.2,0,0,1),scale 300ms cubic-bezier(0.2,0,0,1),filter 300ms cubic-bezier(0.2,0,0,1) !important}');
+        document.head.appendChild(transitionOverride);
+    }
+
+    function releaseTransitions() {
+        var style = transitionOverride;
+        if (!style) return;
+        var remove = function () {
+            if (style.parentNode) style.parentNode.removeChild(style);
+            if (transitionOverride === style) transitionOverride = null;
+        };
+        if (typeof requestAnimationFrame === 'function') {
+            requestAnimationFrame(function () {
+                requestAnimationFrame(remove);
+            });
+        } else {
+            remove();
+        }
+    }
+
+    function commit() {
         var theme = resolveTheme(mode);
         var next = nextMode(mode);
         root.setAttribute('data-theme', theme);
@@ -55,19 +84,31 @@
         }
     }
 
-    apply();
+    function apply(suppress) {
+        if (!suppress) {
+            commit();
+            return;
+        }
+        suppressTransitions();
+        commit();
+        // Flush styles while transitions are off so the new theme commits without smearing colors.
+        void document.documentElement.offsetHeight;
+        releaseTransitions();
+    }
+
+    apply(false);
 
     if (button) {
         button.addEventListener('click', function () {
             mode = nextMode(mode);
             saveMode(mode);
-            apply();
+            apply(true);
         });
     }
 
     if (media) {
         var onSchemeChange = function () {
-            if (mode === 'system') apply();
+            if (mode === 'system') apply(true);
         };
         if (media.addEventListener) {
             media.addEventListener('change', onSchemeChange);

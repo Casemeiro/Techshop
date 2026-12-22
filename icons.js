@@ -66,7 +66,7 @@
         bookmark: {
             label: 'Saved guide',
             body:
-                '<path d="M8.8 4.6h4.8L17 8v12.2l-5-3.1-5 3.1V6.4a1.8 1.8 0 0 1 1.8-1.8Z"/>' +
+                '<path d="M8.8 4.6h4.8L17 8v12.2l-5-3.1-5 3.1V6.4a1.8 1.8 0 0 1 1.8-1.8Z" fill="var(--bookmark-fill, none)"/>' +
                 '<path d="M14.4 5.3 16.4 7.3h-1.4a.6.6 0 0 1-.6-.6V5.3Z" ' + ACCENT + '/>'
         },
         search: {
