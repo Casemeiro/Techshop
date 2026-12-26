@@ -64,9 +64,18 @@
                     <span class="menu-label">Menu</span>
                 </button>
                 <nav id="nav" aria-label="Main navigation">
-                    <a href="#products">Repair catalog</a>
-                    <a href="#troubleshoot">Troubleshoot</a>
-                    <a href="#accountSection" data-open-account aria-haspopup="dialog">Saved guides</a>
+                    <a href="#products">
+                        <svg class="icon icon-lg" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><use href="#icon-repair"></use></svg>
+                        Repair catalog
+                    </a>
+                    <a href="#troubleshoot">
+                        <svg class="icon icon-lg" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><use href="#icon-troubleshoot"></use></svg>
+                        Troubleshoot
+                    </a>
+                    <a href="#accountSection" data-open-account aria-haspopup="dialog">
+                        <svg class="icon icon-lg" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><use href="#icon-saved"></use></svg>
+                        <span class="nav-account-label">Saved guides</span>
+                    </a>
                     <a class="menu-cta" href="#products">
                         Find a repair guide
                         <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-arrow-right"></use></svg>
@@ -126,7 +135,10 @@
         <section class="section support" id="troubleshoot">
             <div class="wrap support-grid">
                 <div class="intro">
-                    <h2>Something not working?<br>Start with the basics.</h2>
+                    <h2 class="title-with-icon">
+                        <svg class="icon icon-lg" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><use href="#icon-troubleshoot"></use></svg>
+                        <span>Something not working?<br>Start with the basics.</span>
+                    </h2>
                     <p>Pick a device and symptom for safe, practical first checks.</p>
                     <div class="warning">
                         <span class="warning-icon" aria-hidden="true">
@@ -211,7 +223,10 @@
             <div class="wrap">
                 <div class="head">
                     <div>
-                        <h2>What device are you fixing today?</h2>
+                        <h2 class="title-with-icon">
+                            <svg class="icon icon-lg" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><use href="#icon-repair"></use></svg>
+                            <span>What device are you fixing today?</span>
+                        </h2>
                         <p>Search 12 device guides for repairability, safety checks, parts stores, and video tutorials.</p>
                     </div>
                 </div>
@@ -773,7 +788,10 @@
                         <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-user"></use></svg>
                     </span>
                     <div>
-                        <h3 id="accountHeading">Your saved guides</h3>
+                        <h3 id="accountHeading" class="title-with-icon">
+                            <svg class="icon icon-lg" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><use href="#icon-saved"></use></svg>
+                            <span>Your saved guides</span>
+                        </h3>
                         <p id="accountStatus" role="status" aria-live="polite">Connecting to your account…</p>
                     </div>
                 </div>

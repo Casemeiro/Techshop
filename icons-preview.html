@@ -67,6 +67,7 @@
 
         .theme-panel {
             --logo-accent: #2f7d12;
+            --icon-accent: var(--logo-accent);
             --panel-bg: #edfae6;
             --panel-surface: #ffffff;
             --panel-line: #bfd8b2;
@@ -224,7 +225,7 @@
     <header class="preview-head wrap">
         <p class="eyebrow">NEXTECH icon system</p>
         <h1>Custom icon preview</h1>
-        <p>Every icon below is drawn from scratch on a 24&times;24 grid with a 1.75px stroke, round caps and joins, <code>currentColor</code> strokes, and one small accent detail in <code>var(--logo-accent, #2f7d12)</code>. Each theme shows all icons at 24px and 48px.</p>
+        <p>Every icon below is drawn from scratch on a 24&times;24 or 48&times;48 grid with a 1.75px stroke, round caps and joins, <code>currentColor</code> strokes, and one small accent detail in <code>var(--icon-accent, #2f7d12)</code> (aliased to <code>--logo-accent</code>). Each theme shows all icons at 24px and 48px.</p>
     </header>
 
     <main class="wrap specimen-grid">
@@ -257,10 +258,11 @@
             api.mountIconSprite(document);
             var cards = api.NAMES.map(function (name) {
                 var icon = api.ICONS[name];
+                var viewBox = icon.viewBox || '0 0 24 24';
                 return '<article class="icon-card">' +
                     '<div class="sizes" aria-hidden="true">' +
-                        '<span class="size"><svg class="icon size-24" viewBox="0 0 24 24"><use href="#icon-' + name + '"></use></svg><span>24</span></span>' +
-                        '<span class="size"><svg class="icon size-48" viewBox="0 0 24 24"><use href="#icon-' + name + '"></use></svg><span>48</span></span>' +
+                        '<span class="size"><svg class="icon size-24" viewBox="' + viewBox + '"><use href="#icon-' + name + '"></use></svg><span>24</span></span>' +
+                        '<span class="size"><svg class="icon size-48" viewBox="' + viewBox + '"><use href="#icon-' + name + '"></use></svg><span>48</span></span>' +
                     '</div>' +
                     '<div class="icon-name">' + icon.label + '</div>' +
                     '<code>#icon-' + name + '</code>' +

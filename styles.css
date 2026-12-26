@@ -16,6 +16,7 @@
     --accent-soft: #f1f9ec;
     /* Brand accent used by the logo and the small detail in every custom icon */
     --logo-accent: #2f7d12;
+    --icon-accent: var(--logo-accent);
     --accent-border: rgba(47, 125, 18, 0.35);
     --accent-border-soft: rgba(47, 125, 18, 0.25);
     --accent-border-strong: rgba(47, 125, 18, 0.65);
@@ -251,6 +252,18 @@ video {
 .icon-xs {
     width: 14px;
     height: 14px;
+}
+
+.icon-lg {
+    width: 24px;
+    height: 24px;
+}
+
+/* Inline icon + text for navigation links and section headings */
+.title-with-icon {
+    display: flex;
+    align-items: center;
+    gap: 10px;
 }
 
 /* Skip link for accessibility */

@@ -695,8 +695,7 @@ function handleFirebaseUnavailable() {
     if (signInButton) signInButton.classList.remove('is-loading');
     if (createAccountButton) createAccountButton.classList.remove('is-loading');
     if (accountOpenBtn) accountOpenBtn.textContent = 'Saved guides unavailable';
-    const navAccountLink = document.querySelector('#nav [data-open-account]');
-    if (navAccountLink) navAccountLink.textContent = 'Saved guides';
+    setNavAccountLabel('Saved guides');
     clearAccountError();
 }
 
@@ -736,11 +735,16 @@ function updateAccountTriggerLabel() {
             accountOpenBtn.textContent = 'Sign in to save guides';
         }
     }
+    const count = savedGuideKeys.size;
+    setNavAccountLabel(currentUser && count ? `Saved guides (${count})` : 'Saved guides');
+}
+
+function setNavAccountLabel(label) {
     const navAccountLink = document.querySelector('#nav [data-open-account]');
-    if (navAccountLink) {
-        const count = savedGuideKeys.size;
-        navAccountLink.textContent = currentUser && count ? `Saved guides (${count})` : 'Saved guides';
-    }
+    if (!navAccountLink) return;
+    const labelEl = navAccountLink.querySelector('.nav-account-label');
+    if (labelEl) labelEl.textContent = label;
+    else navAccountLink.textContent = label;
 }
 
 function clearAccountError() {

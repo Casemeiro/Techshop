@@ -1,10 +1,11 @@
 /*
  * NEXTECH icon set.
  *
- * Every icon here was drawn from scratch for this site on a 24x24 grid:
- * 1.75px currentColor strokes, round caps and joins, no fill except for one
- * small brand-accent detail. The symbols are injected once as an inline SVG
- * sprite, so the page markup can reuse them with <use href="#icon-name">.
+ * Every icon here was drawn from scratch for this site on a 24x24 grid
+ * (the larger detail icons below use a 48x48 grid): 1.75px currentColor
+ * strokes, round caps and joins, no fill except for one small brand-accent
+ * detail. The symbols are injected once as an inline SVG sprite, so the page
+ * markup can reuse them with <use href="#icon-name">.
  */
 (function (global) {
     'use strict';
@@ -199,6 +200,42 @@
                 '<path d="M7.2 3.8h5.4L17 8.2v10.1a1.8 1.8 0 0 1-1.8 1.8H7.2a1.8 1.8 0 0 1-1.8-1.8V5.6a1.8 1.8 0 0 1 1.8-1.8Z"/>' +
                 '<path d="M9.2 13.2h5.4M11.9 10.5v5.4"/>' +
                 '<path d="M13.1 4.5 16.2 7.6h-1.9a1.2 1.2 0 0 1-1.2-1.2V4.5Z" ' + ACCENT + '/>'
+        },
+        saved: {
+            label: 'Saved guides',
+            viewBox: '0 0 48 48',
+            raw:
+                '<symbol id="icon-saved" viewBox="0 0 48 48">' +
+                '<path d="M15.5 7.5h17a2 2 0 0 1 2 2V33.5L24 41 13.5 33.5V9.5a2 2 0 0 1 2-2z" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round"/>' +
+                '<path d="M24 15.6l7.2 6.4-7.2 6.4-7.2-6.4z" fill="var(--icon-accent,#2f7d12)" stroke="none"/>' +
+                '</symbol>'
+        },
+        repair: {
+            label: 'Repair catalog',
+            viewBox: '0 0 48 48',
+            raw:
+                '<symbol id="icon-repair" viewBox="0 0 48 48">' +
+                '<g transform="translate(22.4 24.3) rotate(40)" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round">' +
+                '<path d="M-3.75 -2.5V-20.25A3.75 3.75 0 0 1 3.75 -20.25V-2.5Q3.75 -0.5 1.75 -0.5H-1.75Q-3.75 -0.5 -3.75 -2.5Z"/>' +
+                '<path d="M-2.6 -0.5L-1.6 2.2V19.2L-2.8 24H2.8L1.6 19.2V2.2L2.6 -0.5"/>' +
+                '<path d="M-3.75 -15.5Q0 -13.8 3.75 -15.5M-3.75 -12.5Q0 -10.8 3.75 -12.5" stroke-width="1.2"/>' +
+                '</g>' +
+                '<g fill="var(--icon-accent,#2f7d12)" stroke="none">' +
+                '<rect x="22.6" y="35.2" width="5.3" height="8.4" rx="0.8"/>' +
+                '<rect x="30" y="30.9" width="5.3" height="12.7" rx="0.8"/>' +
+                '<rect x="37.4" y="25.9" width="5.4" height="17.7" rx="0.8"/>' +
+                '</g>' +
+                '</symbol>'
+        },
+        troubleshoot: {
+            label: 'Troubleshoot',
+            viewBox: '0 0 48 48',
+            raw:
+                '<symbol id="icon-troubleshoot" viewBox="0 0 48 48">' +
+                '<rect x="12.4" y="2.7" width="23.2" height="42.6" rx="2.6" fill="none" stroke="currentColor" stroke-width="1.75"/>' +
+                '<circle cx="24" cy="22.6" r="6.8" fill="none" stroke="var(--icon-accent,#2f7d12)" stroke-width="2"/>' +
+                '<path d="M29 27.6L35.2 34.2" fill="none" stroke="currentColor" stroke-width="2.6"/>' +
+                '</symbol>'
         }
     };
 
@@ -207,7 +244,8 @@
             'style="position:absolute;width:0;height:0;overflow:hidden" ' +
             'aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">' +
             Object.keys(ICONS).map(function (name) {
-                return symbol(name, ICONS[name].body);
+                var icon = ICONS[name];
+                return icon.raw || symbol(name, icon.body);
             }).join('') +
             '</svg>';
     }
