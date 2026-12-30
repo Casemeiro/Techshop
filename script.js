@@ -46,6 +46,14 @@ function mergeYouTubeLinks(targetList, incomingLinks) {
 
 const fetchedYouTubeKeys = new Set();
 
+// Sends a structured record to PostHog Logs; nothing is written to the console.
+// Queued so records made before the PostHog SDK has loaded are kept.
+function posthogLog(level, message, attributes) {
+    window.posthog?.push(function () {
+        this.logger?.[level](message, attributes);
+    });
+}
+
 async function fetchYouTubeVideos(deviceKey, deviceName) {
     const apiKey = getApiKey();
     if (!apiKey || apiKey === 'AIzaSyYourActualAPIKeyHere') {
@@ -496,9 +504,27 @@ function applyFiltersFromUrl() {
     filterProducts();
 }
 
+let searchCaptureTimer;
+let lastCapturedSearch = '';
+
+// Sends one event per distinct search. The typed text is never sent.
+function captureCatalogSearch() {
+    clearTimeout(searchCaptureTimer);
+    const q = search.value.trim().toLowerCase();
+    if (q === lastCapturedSearch) return;
+    lastCapturedSearch = q;
+    if (!q) return;
+    window.posthog?.capture('catalog_searched', {
+        query_length: q.length,
+        result_count: cards.filter(card => !card.hidden).length,
+        category: active
+    });
+}
+
 searchForm.addEventListener('submit', event => {
     event.preventDefault();
     filterProducts();
+    captureCatalogSearch();
     syncFilterUrl('replace');
     productsGrid.scrollIntoView({ behavior: scrollBehavior(), block: 'start' });
 });
@@ -506,11 +532,17 @@ searchForm.addEventListener('submit', event => {
 search.addEventListener('input', () => {
     filterProducts();
     syncFilterUrl('replace');
+    clearTimeout(searchCaptureTimer);
+    searchCaptureTimer = setTimeout(captureCatalogSearch, 1000);
 });
 
 chips.forEach(chip => chip.addEventListener('click', () => {
     setActiveCategory(chip.dataset.filter);
     filterProducts();
+    window.posthog?.capture('catalog_filtered', {
+        category: active,
+        result_count: cards.filter(card => !card.hidden).length
+    });
     syncFilterUrl('push');
 }));
 
@@ -610,7 +642,7 @@ function loadFirebase() {
             if (settled) return;
             console.error('Firebase module timed out while loading.');
             settle(null);
-            handleFirebaseUnavailable();
+            handleFirebaseUnavailable(new Error('Firebase module timed out while loading.'));
         }, FIREBASE_TIMEOUT_MS);
 
         import('./firebase.js').then(module => {
@@ -621,7 +653,7 @@ function loadFirebase() {
         }).catch(error => {
             console.error('Firebase module could not be loaded.', error);
             settle(null);
-            handleFirebaseUnavailable();
+            handleFirebaseUnavailable(error);
         });
     });
 
@@ -644,6 +676,7 @@ function initFirebase(module) {
         clearTimeout(authTimeout);
         authReady = true;
         currentUser = user;
+        syncPostHogIdentity(user);
         if (user) {
             savedGuideKeys.clear();
             setAuthStatus(`Signed in as ${user.email || 'your account'}.`);
@@ -657,7 +690,20 @@ function initFirebase(module) {
     }, error => {
         clearTimeout(authTimeout);
         console.error('Firebase Authentication state could not be read.', error);
-        handleFirebaseUnavailable();
+        handleFirebaseUnavailable(error);
+    });
+}
+
+// Keeps PostHog on the same person as Firebase Auth: covers sign-in, sign-up,
+// restored sessions, account switches and sign-out (including from another tab).
+// Identifies by Firebase UID only; no email is sent to PostHog.
+function syncPostHogIdentity(user) {
+    // A queued function runs once the SDK has loaded, so persisted state is readable.
+    window.posthog?.push(function () {
+        const identified = this.get_property('$user_state') === 'identified';
+        // Reset only when leaving an identified session, to keep anonymous history.
+        if (identified && this.get_distinct_id() !== user?.uid) this.reset();
+        if (user) this.identify(user.uid);
     });
 }
 
@@ -679,7 +725,9 @@ function setAuthButtonsBusy(busy, action = 'sign-in') {
     });
 }
 
-function handleFirebaseUnavailable() {
+function handleFirebaseUnavailable(error) {
+    posthogLog('error', 'account services unavailable');
+    if (window.posthog && error) window.posthog.captureException(error, { area: 'account_services' });
     firebaseFailed = true;
     authReady = false;
     setAuthStatus('Account sign-in is unavailable right now. Saved guides are off; all repair guides still work.');
@@ -923,9 +971,11 @@ accountForm.addEventListener('submit', async event => {
     try {
         if (action === 'sign-up') {
             await module.createUserWithEmailAndPassword(module.auth, email, password);
+            window.posthog?.capture('account_signed_up');
             notify('Account created and signed in.');
         } else {
             await module.signInWithEmailAndPassword(module.auth, email, password);
+            window.posthog?.capture('account_signed_in');
             notify('Signed in successfully.');
         }
         accountForm.reset();
@@ -933,6 +983,7 @@ accountForm.addEventListener('submit', async event => {
         console.error(`Firebase ${action === 'sign-up' ? 'account creation' : 'sign-in'} failed.`, error);
         const message = getAuthErrorMessage(error, action);
         const code = error?.code || '';
+        window.posthog?.capture('account_auth_failed', { action, error_code: code || 'unknown' });
         if (code === 'auth/invalid-email' || code === 'auth/email-already-in-use') {
             showAccountError(message, accountEmail);
         } else if (code === 'auth/invalid-credential' || code === 'auth/wrong-password' || code === 'auth/user-not-found') {
@@ -955,6 +1006,8 @@ signOutButton.addEventListener('click', async () => {
         return;
     }
     signOutButton.disabled = true;
+    // Captured before signOut: the auth listener resets PostHog identity during it.
+    window.posthog?.capture('account_signed_out');
     try {
         await firebase.signOut(firebase.auth);
         notify('Signed out.');
@@ -1031,8 +1084,11 @@ async function loadSavedGuides(module, user) {
             if (Object.hasOwn(details, savedDevice.id)) savedGuideKeys.add(savedDevice.id);
         });
         renderSavedGuides();
+        posthogLog('info', 'saved guides loaded', { saved_count: savedGuideKeys.size });
     } catch (error) {
         console.error('Could not load this account’s saved guides.', error);
+        posthogLog('error', 'saved guides load failed', { error_code: error?.code || 'unknown' });
+        if (window.posthog) window.posthog.captureException(error, { area: 'saved_guides_load' });
         if (currentUser?.uid === user.uid) {
             setAuthStatus('Signed in, but saved guides could not be loaded.');
             notify('Could not load your saved guides. Check your connection and Firebase setup.');
@@ -1055,6 +1111,7 @@ async function toggleSavedGuide(key, triggerButton = null) {
 
     const user = currentUser;
     if (!user) {
+        window.posthog?.capture('guide_save_blocked', { device_key: key });
         notify('Sign in or create an account to save this guide.');
         openAccountDialog(triggerButton);
         return;
@@ -1066,15 +1123,19 @@ async function toggleSavedGuide(key, triggerButton = null) {
         if (savedGuideKeys.has(key)) {
             await module.deleteDoc(savedDeviceRef);
             if (currentUser?.uid === user.uid) savedGuideKeys.delete(key);
+            window.posthog?.capture('guide_removed', { device_key: key });
             notify(`Removed ${device.name} from saved guides.`);
         } else {
             await module.setDoc(savedDeviceRef, { deviceKey: key });
             if (currentUser?.uid === user.uid) savedGuideKeys.add(key);
+            window.posthog?.capture('guide_saved', { device_key: key });
             notify(`Saved ${device.name} to your account.`);
         }
         renderSavedGuides();
     } catch (error) {
         console.error('Could not update this account’s saved guides.', error);
+        posthogLog('error', 'saved guide update failed', { error_code: error?.code || 'unknown', device_key: key });
+        if (window.posthog) window.posthog.captureException(error, { area: 'saved_guides_update' });
         notify('Could not update your saved guides. Check your connection and Firebase setup.');
     } finally {
         if (triggerButton) triggerButton.disabled = false;
@@ -1110,7 +1171,7 @@ productsGrid.addEventListener('click', event => {
 
     const card = event.target.closest('.product');
     if (card?.dataset.product) {
-        openGuideModal(card.dataset.product);
+        openGuideModal(card.dataset.product, 'catalog');
     }
 });
 
@@ -1119,7 +1180,7 @@ savedGuidesList.addEventListener('click', event => {
     if (openButton) {
         const key = openButton.dataset.openGuide;
         closeAccountDialog();
-        openGuideModal(key);
+        openGuideModal(key, 'saved_guides');
         return;
     }
 
@@ -1187,9 +1248,15 @@ function renderGuideModalContent(device) {
     `;
 }
 
-async function openGuideModal(pKey) {
+async function openGuideModal(pKey, source) {
     const device = details[pKey];
     if (!device) return;
+
+    window.posthog?.capture('guide_opened', {
+        device_key: pKey,
+        difficulty: device.difficulty,
+        source
+    });
 
     openModalDeviceKey = pKey;
     renderGuideModalContent(device);
@@ -1221,6 +1288,17 @@ function closeGuideModal() {
         guideModal.removeAttribute('open');
     }
 }
+
+modalBody.addEventListener('click', event => {
+    const link = event.target.closest('.modal-links a');
+    if (!link || !openModalDeviceKey) return;
+    const properties = { device_key: openModalDeviceKey, link_url: link.href };
+    if (link.closest('#modalYoutubeLinks')) {
+        window.posthog?.capture('repair_video_opened', properties);
+    } else {
+        window.posthog?.capture('parts_store_link_clicked', properties);
+    }
+});
 
 modalClose.addEventListener('click', closeGuideModal);
 modalDoneBtn.addEventListener('click', closeGuideModal);
@@ -1268,6 +1346,11 @@ document.getElementById('troubleForm').addEventListener('submit', e => {
     const result = document.getElementById('solution');
     result.innerHTML = `<h4>${esc(f.title)}</h4><p><strong>Device:</strong> ${esc(deviceSelect.selectedOptions[0].text)}</p><ol>${f.steps.map(step => `<li>${esc(step)}</li>`).join('')}</ol><p><strong>Device-specific note:</strong> ${esc(deviceNotes[d] || deviceNotes.other)}</p><p class="caution"><strong>Stop if:</strong> ${esc(f.caution)}</p>${notes ? `<p><strong>Your notes:</strong> ${esc(notes)}</p>` : ''}<p>If these checks do not help, record the exact model and any error code, then contact the manufacturer's support team or a qualified repair professional.</p>`;
     result.style.display = 'block';
+    window.posthog?.capture('troubleshooting_checks_viewed', {
+        device_type: d,
+        symptom: s,
+        has_notes: Boolean(notes)
+    });
     result.scrollIntoView({ behavior: scrollBehavior(), block: 'nearest' });
 });
 
