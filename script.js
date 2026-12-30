@@ -642,7 +642,7 @@ function loadFirebase() {
             if (settled) return;
             console.error('Firebase module timed out while loading.');
             settle(null);
-            handleFirebaseUnavailable();
+            handleFirebaseUnavailable(new Error('Firebase module timed out while loading.'));
         }, FIREBASE_TIMEOUT_MS);
 
         import('./firebase.js').then(module => {
@@ -653,7 +653,7 @@ function loadFirebase() {
         }).catch(error => {
             console.error('Firebase module could not be loaded.', error);
             settle(null);
-            handleFirebaseUnavailable();
+            handleFirebaseUnavailable(error);
         });
     });
 
@@ -690,19 +690,20 @@ function initFirebase(module) {
     }, error => {
         clearTimeout(authTimeout);
         console.error('Firebase Authentication state could not be read.', error);
-        handleFirebaseUnavailable();
+        handleFirebaseUnavailable(error);
     });
 }
 
 // Keeps PostHog on the same person as Firebase Auth: covers sign-in, sign-up,
 // restored sessions, account switches and sign-out (including from another tab).
+// Identifies by Firebase UID only; no email is sent to PostHog.
 function syncPostHogIdentity(user) {
     // A queued function runs once the SDK has loaded, so persisted state is readable.
     window.posthog?.push(function () {
         const identified = this.get_property('$user_state') === 'identified';
         // Reset only when leaving an identified session, to keep anonymous history.
         if (identified && this.get_distinct_id() !== user?.uid) this.reset();
-        if (user) this.identify(user.uid, user.email ? { email: user.email } : {});
+        if (user) this.identify(user.uid);
     });
 }
 
@@ -724,8 +725,9 @@ function setAuthButtonsBusy(busy, action = 'sign-in') {
     });
 }
 
-function handleFirebaseUnavailable() {
+function handleFirebaseUnavailable(error) {
     posthogLog('error', 'account services unavailable');
+    if (window.posthog && error) window.posthog.captureException(error, { area: 'account_services' });
     firebaseFailed = true;
     authReady = false;
     setAuthStatus('Account sign-in is unavailable right now. Saved guides are off; all repair guides still work.');
@@ -1086,6 +1088,7 @@ async function loadSavedGuides(module, user) {
     } catch (error) {
         console.error('Could not load this account’s saved guides.', error);
         posthogLog('error', 'saved guides load failed', { error_code: error?.code || 'unknown' });
+        if (window.posthog) window.posthog.captureException(error, { area: 'saved_guides_load' });
         if (currentUser?.uid === user.uid) {
             setAuthStatus('Signed in, but saved guides could not be loaded.');
             notify('Could not load your saved guides. Check your connection and Firebase setup.');
@@ -1132,6 +1135,7 @@ async function toggleSavedGuide(key, triggerButton = null) {
     } catch (error) {
         console.error('Could not update this account’s saved guides.', error);
         posthogLog('error', 'saved guide update failed', { error_code: error?.code || 'unknown', device_key: key });
+        if (window.posthog) window.posthog.captureException(error, { area: 'saved_guides_update' });
         notify('Could not update your saved guides. Check your connection and Firebase setup.');
     } finally {
         if (triggerButton) triggerButton.disabled = false;
