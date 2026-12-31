@@ -1,7 +1,5 @@
 // Core UI is import-free so menus, search, modals, and troubleshooting work
 // even if the optional Firebase account module cannot load.
-const getApiKey = () => (window.CONFIG && window.CONFIG.YOUTUBE_API_KEY) ? window.CONFIG.YOUTUBE_API_KEY : '';
-
 function esc(value) {
     return String(value).replace(/[&<>"']/g, ch => ({
         '&': '&amp;',
@@ -10,12 +8,6 @@ function esc(value) {
         '"': '&quot;',
         "'": '&#39;'
     }[ch]));
-}
-
-function decodeHtmlEntities(value) {
-    const parser = new DOMParser();
-    const docNode = parser.parseFromString(String(value), 'text/html');
-    return docNode.documentElement.textContent || String(value);
 }
 
 function getSafeUrl(value, allowedHosts = null) {
@@ -44,43 +36,12 @@ function mergeYouTubeLinks(targetList, incomingLinks) {
     });
 }
 
-const fetchedYouTubeKeys = new Set();
-
 // Sends a structured record to PostHog Logs; nothing is written to the console.
 // Queued so records made before the PostHog SDK has loaded are kept.
 function posthogLog(level, message, attributes) {
     window.posthog?.push(function () {
         this.logger?.[level](message, attributes);
     });
-}
-
-async function fetchYouTubeVideos(deviceKey, deviceName) {
-    const apiKey = getApiKey();
-    if (!apiKey || apiKey === 'AIzaSyYourActualAPIKeyHere') {
-        return [];
-    }
-    if (fetchedYouTubeKeys.has(deviceKey)) {
-        return [];
-    }
-
-    const query = encodeURIComponent(`${deviceName} repair teardown guide`);
-    const url = `https://www.googleapis.com/youtube/v3/search?part=snippet&maxResults=3&q=${query}&type=video&key=${encodeURIComponent(apiKey)}`;
-
-    try {
-        const response = await fetch(url);
-        if (!response.ok) throw new Error(`YouTube API request failed (${response.status})`);
-        const data = await response.json();
-        fetchedYouTubeKeys.add(deviceKey);
-        return (data.items || [])
-            .filter(item => item?.id?.videoId && item?.snippet?.title)
-            .map(item => [
-                decodeHtmlEntities(item.snippet.title),
-                `https://www.youtube.com/watch?v=${item.id.videoId}`
-            ]);
-    } catch (error) {
-        console.error('Error fetching YouTube API data:', error);
-        return [];
-    }
 }
 
 const defaultDetails = {
@@ -1266,17 +1227,6 @@ async function openGuideModal(pKey, source) {
         if (!guideModal.open) guideModal.showModal();
     } else {
         guideModal.setAttribute('open', '');
-    }
-
-    if (getApiKey() && !fetchedYouTubeKeys.has(pKey)) {
-        const liveVideos = await fetchYouTubeVideos(pKey, device.name);
-        if (liveVideos.length > 0) {
-            mergeYouTubeLinks(device.youtubeLinks, liveVideos);
-            if (openModalDeviceKey === pKey) {
-                const container = document.getElementById('modalYoutubeLinks');
-                if (container) container.innerHTML = renderYouTubeSection(device);
-            }
-        }
     }
 }
 

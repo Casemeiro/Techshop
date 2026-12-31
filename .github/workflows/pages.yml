@@ -25,13 +25,6 @@ jobs:
       - name: Set up Pages
         uses: actions/configure-pages@v5
 
-      - name: Create runtime config
-        env:
-          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
-        run: |
-          test -n "$YOUTUBE_API_KEY"
-          printf 'const CONFIG = { YOUTUBE_API_KEY: "%s" };\n' "$YOUTUBE_API_KEY" > config.js
-
       - name: Set up Node
         uses: actions/setup-node@v4
         with:

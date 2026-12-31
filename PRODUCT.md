@@ -22,7 +22,7 @@ A troubleshoot-then-repair flow: NEXTECH starts from symptoms ("Something not wo
 
 - Served as a static site over HTTP (and published via GitHub Pages) from `index.html`, `styles.css`, `script.js`, and `theme.js`; loaded over HTTP locally (for example with VS Code Live Server) because it uses JavaScript modules.
 - Visitors arrive with a specific device or symptom, or browse categories (Gaming Consoles, Phones & Tablets, Laptops & PC Parts, Audio & Earbuds, Peripherals).
-- Guide details open from catalog cards; tutorial links point to YouTube (direct links in data, plus optional YouTube Data API search results when `config.js` provides a key).
+- Guide details open from catalog cards; tutorial links point to YouTube (direct links stored in the guide data, plus optional Firestore-managed links loaded at runtime).
 - Accounts use Firebase Authentication (email/password) with saved guides stored per user in Cloud Firestore; `firestore.rules` restricts saved-guide access to each signed-in user and validates device keys.
 - A separate Vite + React + TypeScript "Interface lab" (`bubble-app/`, built to `bubble/`) shares the deployment but is independent of the static site.
 

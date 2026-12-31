@@ -36,5 +36,5 @@ How It Works
 ------------
 The browser loads `index.html` over HTTP (for example, with the VS Code Live Server extension), which uses `styles.css` for its appearance and the JavaScript modules for its behavior. Selecting a device opens its repair details and related tutorial links. Users can create an account, sign in, and save guides to their private Firestore account. The Firebase web configuration is included in `firebase.js`; web API keys are public identifiers, so protect data with Firebase Authentication and Firestore Security Rules rather than relying on key secrecy.
 
-The troubleshooting form displays suggested checks based on the selected device and symptom. YouTube search results can also be requested through the YouTube Data API when an API key is configured.
+The troubleshooting form displays suggested checks based on the selected device and symptom. Video tutorials are static YouTube links stored in the guide data (plus optional links loaded from Firestore). The site does not call the YouTube Data API from the browser, because a static public site cannot keep an API key secret.
 
